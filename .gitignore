@@ -1,0 +1,20 @@
+# ── macOS ─────────────────────────────────
+.DS_Store
+
+# ── Xcode ─────────────────────────────────
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.xccheckout
+*.xcscmblueprint
+
+# ── Swift Package Manager ─────────────────
+.build/
+.swiftpm/
+# Package.resolved is intentionally committed for reproducible app builds.
+
+# ── Tooling / personal ────────────────────
+.claude/settings.local.json
+*.log

@@ -1,0 +1,6 @@
+{
+  "suites": {
+    "scaffold-module": { "pass_threshold": 0.85, "regression_tolerance": 0.05 }
+  },
+  "notes": "CI fails if a suite aggregate drops below pass_threshold, or regresses by more than regression_tolerance versus the last recorded baseline."
+}

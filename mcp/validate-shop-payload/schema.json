@@ -1,0 +1,59 @@
+{
+  "tool": "validate_shop_payload",
+  "input": {
+    "type": "object",
+    "required": ["payload"],
+    "additionalProperties": false,
+    "properties": {
+      "payload": {
+        "description": "The shops payload — a JSON array (or a JSON string of one).",
+        "oneOf": [{ "type": "array" }, { "type": "string" }]
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": ["valid", "errors", "normalized"],
+    "additionalProperties": false,
+    "properties": {
+      "valid": { "type": "boolean" },
+      "errors": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["field", "issue"],
+          "additionalProperties": false,
+          "properties": {
+            "field": { "type": "string", "description": "JSON path, e.g. [3].coordinates" },
+            "issue": { "type": "string", "description": "the constraint that was violated" }
+          }
+        }
+      },
+      "normalized": {
+        "type": ["array", "null"],
+        "items": {
+          "type": "object",
+          "required": ["id", "name", "rating", "coordinate"],
+          "properties": {
+            "id": { "type": "string", "description": "synthesized stable identity (source has no id)" },
+            "name": { "type": "string" },
+            "description": { "type": "string" },
+            "pictureURL": { "type": ["string", "null"] },
+            "rating": { "type": "number" },
+            "address": { "type": "string" },
+            "coordinate": {
+              "type": "object",
+              "required": ["latitude", "longitude"],
+              "properties": {
+                "latitude": { "type": "number" },
+                "longitude": { "type": "number" }
+              }
+            },
+            "googleMapsURL": { "type": "string" },
+            "websiteURL": { "type": ["string", "null"] }
+          }
+        }
+      }
+    }
+  }
+}
