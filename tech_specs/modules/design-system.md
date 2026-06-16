@@ -3,6 +3,13 @@
 **Layer:** Design. **Depends on:** SwiftUI only (plus one guarded `UIKit`/`AppKit` section for image
 decoding). Sake-agnostic and platform-agnostic — no domain types, no MapKit/SafariServices.
 
+## Layout
+Sources are grouped by role: `Tokens/` (spacing, typography, color, radius), `Components/` (reusable
+views + the image-loading abstraction), `States/` (loading / empty / error surfaces, mirroring the
+`ViewState` enum). Subfolders are **navigational only** — SPM compiles all of `Sources/` as one module;
+the structural boundary is the package itself. (Atomic design's organism tier lives in the feature
+packages, not here, so a role-based split fits better than Atoms/Molecules/Organisms.)
+
 ## Public surface
 - **Tokens:** `Spacing`, `Typography`, `SemanticColor`, `Radius` — no magic number escapes this module.
   The full scales are public API for consumers (features wire them in M4); not every value is consumed
