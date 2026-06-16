@@ -1,26 +1,33 @@
 # Module: DesignSystem
 
-**Layer:** Design. **Depends on:** SwiftUI only. Sake-agnostic — no domain types.
+**Layer:** Design. **Depends on:** SwiftUI only (plus one guarded `UIKit`/`AppKit` section for image
+decoding). Sake-agnostic and platform-agnostic — no domain types, no MapKit/SafariServices.
 
 ## Public surface
 - **Tokens:** `Spacing`, `Typography`, `SemanticColor`, `Radius` — no magic number escapes this module.
 - **Components:**
-  - `StarRatingView(rating: Double)` — partial stars; combined VoiceOver label "N out of 5 stars".
-  - `RemoteImageView(url: URL?)` — placeholder / error / nil states; caching; cancellation; handles
-    `.webp` and `http→https`.
-  - `ShopRowView`, `RatingBadge`, `AddressLink`, `WebsiteButton`.
-  - `LoadingView`, `ErrorStateView(retry:)`, `EmptyStateView`.
+  - `StarRatingView(rating:outOf:)` — partial stars + a combined VoiceOver label "N out of 5 stars".
+    The math/label live in the testable `StarRating` enum.
+  - `RemoteImageView(url:loader:)` — placeholder / loading / failure / nil states; the `ImageLoading`
+    loader is injectable (default `URLSessionImageLoader`). Handles `.webp` and arbitrary hosts via the
+    platform decoder. (URL `http→https` upgrade happens upstream in SakeData's mapper, not here.)
+  - `ShopRowView(title:subtitle:rating:)` — domain-agnostic row (primitives, not entities).
+  - `RatingBadge(rating:)`.
+  - `AddressLink(address:action:)`, `WebsiteButton(action:)` — styled controls; the Maps/Safari open
+    behaviour is injected by the app (the detail feature owns `MapsOpening`/`WebOpening`).
+  - `LoadingView`, `ErrorStateView(message:retry:)`, `EmptyStateView(message:)`.
 
 ## Behavior
-- Components are stateless where possible and Dynamic-Type + CJK safe (no truncation).
-- `RemoteImageView` takes an injectable image loader so snapshots are deterministic.
+- Components are stateless where possible and Dynamic-Type + CJK safe (`Text` wraps, no truncation).
+- `RemoteImageView`'s injectable `ImageLoading` makes snapshots deterministic.
+- User-facing literals are `LocalizedStringKey`s (catalog-ready); the JA String Catalog lands in M7.
 
-## done = these tests (snapshots + unit)
-- `test_starRating_partialStars_rendering` (snapshot)
-- `test_starRating_accessibilityLabel`
-- `test_remoteImage_nilUrl_showsPlaceholder`
-- `test_errorStateView_retry_invokesCallback`
-- `test_shopRow_snapshot_defaultAndXXL` (snapshots at default + accessibility XXL)
+## done = these tests
+- `test_fills_partialRating_distributesAcrossStars`, `test_fills_clampsOutOfRange`,
+  `test_accessibilityLabel_wholeAndFractional` — pure `StarRating` logic, run on macOS via `swift test`.
+- **Snapshot tests deferred to M6** (ADR-0004 + the "option 1" build decision): iOS-accurate pixel
+  baselines for the views (default + Dynamic Type XXL, light/dark) run on the simulator once CI exists.
+  The module is built cross-platform so logic + compile are verified now in the fast `swift test` loop.
 
-## Mocks (SakeTestSupport)
-- `StubImageLoader` for deterministic `RemoteImageView` snapshots.
+## Test double
+- `StubImageLoader` (a deterministic `ImageLoading`) — added with the M6 snapshot suite.
