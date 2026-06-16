@@ -63,8 +63,26 @@ Toolchain: **Xcode 26.5 · Swift 6.3 · iOS 26**, strict concurrency on.
 ## Git & PR workflow
 
 - **Conventional Commits** (`feat:`, `fix:`, `test:`, `chore:`, `docs:`, `refactor:`).
-- **One PR per milestone** (M0…M8); each PR runs CI (build + test + lint) and `/code-review`.
+- **One PR per milestone** (M0…M8).
 - Enable local hooks once per clone: `git config core.hooksPath .githooks`.
+
+### Review cadence (enforced, not optional)
+Rules are requests; **hooks and CI are guarantees.** Each check runs at the cheapest boundary that can
+enforce it, so "did the review run" is never a matter of memory:
+
+| Check | When | Enforced by |
+|---|---|---|
+| format | every save | Claude `PostToolUse` hook |
+| `swiftlint --strict` | every commit (staged Swift) | `.githooks/pre-commit` |
+| **`/pre-commit-review`** | every commit that stages Swift | `.githooks/pre-commit` requires fresh evidence |
+| **`/ios-review`** | before pushing a branch with Swift changes | `.githooks/pre-push` requires fresh evidence |
+| build + test | every PR | CI (M6) |
+| `/code-review` | every code PR | CI (M6) |
+| `/security-review` | PRs touching networking / parsing / URL / ATS / WebView | CI, path-filtered (M6) |
+| `/eval` | changes to `.claude/**`, `evals/**`, `CLAUDE.md`, or a model bump | CI, path-filtered (M6) |
+
+Review evidence is content-addressed (staged-diff hash / HEAD sha) and auto-expires when the code
+changes. Bypass a gate only with `--no-verify`, and say why.
 
 ## The AI-DLC pipeline
 
