@@ -6,10 +6,11 @@ const isString = (v) => typeof v === 'string'
 const isNumber = (v) => typeof v === 'number' && Number.isFinite(v)
 
 function slugify(name) {
+  // Unicode-aware: keep letters/numbers of ANY script (incl. CJK), collapse the rest to '-'.
   return String(name)
     .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[^a-z0-9]+/g, '-')
+    .normalize('NFKC')
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-+|-+$/g, '')
 }
 
