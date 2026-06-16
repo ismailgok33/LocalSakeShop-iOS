@@ -1,0 +1,68 @@
+# 00 — Product Requirements
+
+LocalSakeShop lets a user browse local sake shops and view a shop's details. Requirements use **EARS**
+(Easy Approach to Requirements Syntax); each has acceptance criteria and the tests that prove it.
+Platform-agnostic — iOS is one rendering (see [`cross-platform/kmp-rendering.md`](cross-platform/kmp-rendering.md)).
+
+## Actors & data
+- **User** — browses shops.
+- **Shop data** — a JSON array supplied with the brief, fetched remotely with a bundled offline
+  fallback (ADR-0002, [`02-data-contract.md`](02-data-contract.md)).
+
+## Requirements
+
+### R1 — Shop list
+- **R1.1 (Ubiquitous)** The system shall display a list of all sake shops from the data source.
+- **R1.2 (Ubiquitous)** Each list row shall show the shop's name, address, and star rating.
+- **R1.3 (Event)** When the user taps a row, the system shall navigate to that shop's detail screen.
+- **R1.4 (State)** While the list is loading, the system shall show a loading state.
+- **R1.5 (Unwanted)** If the list fails to load, the system shall show an error state with a Retry action.
+- **R1.6 (Unwanted)** If the data source returns zero shops, the system shall show an empty state.
+
+*Acceptance (R1.2):* Given the sample data, when the list renders, then each row shows name + address +
+a star rating matching the shop's `rating`.
+*done =* `test_shopList_rendersNameAddressRating`, `test_shopList_tapRow_navigatesToDetail`,
+`test_shopListViewModel_loadSuccess_setsLoaded`, `test_shopListViewModel_loadFailure_setsError`,
+`test_shopListViewModel_loadEmpty_setsEmpty`.
+
+### R2 — Shop detail
+- **R2.1 (Ubiquitous)** The detail screen shall show the shop's name, picture, description, star rating, and address.
+- **R2.2 (Event)** When the user taps the address, the system shall open it in a maps app (browser fallback).
+- **R2.3 (Event)** When the user taps the website action, the system shall open the website in an in-app browser tab (default-browser fallback).
+- **R2.4 (Unwanted)** If the shop has no picture, the system shall show a placeholder, not a broken image.
+- **R2.5 (Unwanted)** If an image/website URL is `http://`, the system shall attempt an HTTPS upgrade and degrade gracefully (no global ATS disable — see [`02-data-contract.md`](02-data-contract.md)).
+
+*Acceptance (R2.2):* Given a shop with coordinates, when the user taps the address, then a maps app opens
+at those coordinates; if unavailable, the `google_maps_link` opens in the browser.
+*done =* `test_detail_rendersAllFields`, `test_detail_nilPicture_showsPlaceholder`,
+`test_addressLink_buildsMapItemFromCoordinates`, `test_websiteButton_opensSafariTab`.
+
+### R3 — Resilience & data
+- **R3.1 (Event)** When a remote fetch succeeds, the system shall cache the result for offline use.
+- **R3.2 (Unwanted)** If the remote fetch fails, the system shall fall back to the most recent cache, else the bundled data.
+- **R3.3 (Ubiquitous)** The system shall map all transport/decoding failures to a user-facing error with a localized message.
+
+*done =* `test_repository_remoteSuccess_returnsAndCaches`, `test_repository_remoteFailure_fallsBackToBundled`,
+`test_errorMapping_coversTransportAndDecoding`.
+
+### R4 — Accessibility & localization
+- **R4.1 (Ubiquitous)** Every interactive element shall have an accessibility label.
+- **R4.2 (Ubiquitous)** A star rating shall be announced as "N out of 5 stars".
+- **R4.3 (Ubiquitous)** All UI shall support Dynamic Type to accessibility XXL without truncation, including CJK text.
+- **R4.4 (Ubiquitous)** All user-facing strings shall come from the String Catalog (EN + JA).
+
+*done =* `test_starRating_accessibilityLabel`, snapshot tests at XXL, lint check for hardcoded strings.
+
+## Grading-coverage matrix
+| Brief criterion | Satisfied by | Where |
+|---|---|---|
+| MVVM in modular architecture | multi-package SPM + `@Observable` ViewModels | R1, R2 · `01-architecture.md` |
+| SOLID / DI | protocol-per-dependency, constructor injection, composition root | `01-architecture.md` |
+| Networking + user-facing errors | Networking package + error taxonomy → `UserFacingError` | R3 |
+| No duplication / naming / one-type-per-file / no hardcoding | SwiftLint/Format + tokens + String Catalog | R4 · `CLAUDE.md` |
+| Folder structure + reusable views | `Modules/` + DesignSystem | `01-architecture.md` |
+| Testing with dedicated mocks | Swift Testing + `SakeTestSupport` | every *done =* list |
+| Documentation | DocC + README + ADRs | `tech_specs/` |
+| Re-usability for a different API | generic Networking + repository protocols + `/scaffold-module` | `modules/` |
+| Cross-platform (Android/KMP) | platform-agnostic specs + KMP rendering | `cross-platform/` |
+| AI usage | committed `.claude/` + telemetry + evals | README AI section |

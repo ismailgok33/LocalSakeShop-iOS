@@ -40,6 +40,7 @@ check('valid payload passes', r1.valid === true && r1.errors.length === 0)
 check('null picture normalizes to null', r1.normalized[1].pictureURL === null)
 check('coordinates array -> {latitude, longitude}', r1.normalized[0].coordinate.latitude === 36.644257)
 check('synthesizes a stable id (no id in source)', typeof r1.normalized[0].id === 'string' && r1.normalized[0].id.length > 0)
+check('CJK name yields a name-bearing id (not just coordinates)', /[^\d.\-]/.test(r1.normalized[0].id))
 check('accepts a JSON string as input', validateShopPayload(JSON.stringify(valid)).valid === true)
 
 // Invalid cases -> structured errors, never throws.
