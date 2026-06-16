@@ -5,7 +5,8 @@
 ## Public surface
 - `struct SakeShop: Identifiable, Equatable, Sendable` — `id: String` (synthesized), `name`,
   `description`, `pictureURL: URL?`, `rating: Double`, `address: String`, `coordinate: Coordinate`,
-  `googleMapsURL: URL`, `websiteURL: URL?`.
+  `googleMapsURL: URL`, `websiteURL: URL?`. Static `synthesizedID(name:coordinate:) -> String` owns
+  the identity rule (keeps letters of any script, so CJK names survive; appends the coordinate).
 - `struct Coordinate: Equatable, Sendable` — `latitude: Double`, `longitude: Double`.
 - `protocol SakeShopRepository: Sendable` — `func shops() async throws -> [SakeShop]`.
 - `enum SakeError: Error, Equatable, Sendable` — `offline`, `decoding`, `server(status: Int)`, `unknown`.
@@ -20,7 +21,11 @@
 ## done = these tests
 - `test_getSakeShops_whenRepositorySucceeds_returnsShops`
 - `test_getSakeShops_whenRepositoryThrows_propagatesSakeError`
-- `test_sakeShop_identity_isStableAcrossDecodes`
+- `test_synthesizedID_isDeterministicAndNameBearing` — domain owns identity synthesis; cross-decode
+  stability is verified in SakeData.
 
-## Mocks (SakeTestSupport)
-- `MockSakeShopRepository` — stubbable `shops()` result/error + call spy.
+## Test double
+- `StubSakeShopRepository` — a dedicated double in `Tests/SakeDomainTests/Doubles/` (call spy +
+  stubbable result/error). SakeDomain's own tests use a local double rather than the shared
+  `SakeTestSupport` to avoid a package cycle (SakeTestSupport itself depends on SakeDomain). The shared
+  `MockSakeShopRepository` lives in `SakeTestSupport` for downstream consumers (SakeData, features).
