@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sake-validator": {
+      "command": "node",
+      "args": ["mcp/validate-shop-payload/server.mjs"]
+    }
+  }
+}

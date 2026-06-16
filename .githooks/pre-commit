@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Pre-commit — SwiftFormat (lint) + SwiftLint on staged Swift files.
+# Enable once per clone:  git config core.hooksPath .githooks
+# No-op where the tools aren't installed, so it never blocks a fresh checkout.
+changed="$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.swift$' || true)"
+[ -z "$changed" ] && exit 0
+fail=0
+if command -v swiftformat >/dev/null 2>&1; then
+  printf '%s\n' "$changed" | xargs swiftformat --lint >/dev/null 2>&1 \
+    || { echo "✗ SwiftFormat: run 'swiftformat .' then re-stage"; fail=1; }
+else
+  echo "ℹ swiftformat not installed — skipping format check"
+fi
+if command -v swiftlint >/dev/null 2>&1; then
+  printf '%s\n' "$changed" | xargs swiftlint lint --quiet --strict >/dev/null 2>&1 \
+    || { echo "✗ SwiftLint violations — run 'swiftlint' to see them"; fail=1; }
+else
+  echo "ℹ swiftlint not installed — skipping lint check"
+fi
+[ "$fail" -eq 0 ] && echo "✓ pre-commit checks passed"
+exit "$fail"
