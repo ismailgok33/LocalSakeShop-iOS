@@ -4,7 +4,7 @@ import Testing
 
 @Suite(.serialized)
 struct URLSessionHTTPClientTests {
-    @Test func `send 2 xx returns response`() async throws {
+    @Test func test_send_2xx_returnsResponse() async throws {
         let url = try #require(URL(string: "https://example.com/shops"))
         let body = Data("[]".utf8)
         let response = try #require(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
@@ -17,7 +17,7 @@ struct URLSessionHTTPClientTests {
         #expect(result.data == body)
     }
 
-    @Test func `send non 2 xx throws status`() async throws {
+    @Test func test_send_non2xx_throwsStatus() async throws {
         let url = try #require(URL(string: "https://example.com"))
         let response = try #require(HTTPURLResponse(url: url, statusCode: 503, httpVersion: nil, headerFields: nil))
         URLProtocolStub.setStub(data: Data(), response: response)
@@ -28,7 +28,7 @@ struct URLSessionHTTPClientTests {
         }
     }
 
-    @Test func `send offline throws offline`() async throws {
+    @Test func test_send_offline_throwsOffline() async throws {
         let url = try #require(URL(string: "https://example.com"))
         URLProtocolStub.setStub(error: URLError(.notConnectedToInternet))
         defer { URLProtocolStub.reset() }
@@ -38,7 +38,7 @@ struct URLSessionHTTPClientTests {
         }
     }
 
-    @Test func `send timeout throws timeout`() async throws {
+    @Test func test_send_timeout_throwsTimeout() async throws {
         let url = try #require(URL(string: "https://example.com"))
         URLProtocolStub.setStub(error: URLError(.timedOut))
         defer { URLProtocolStub.reset() }
@@ -48,7 +48,7 @@ struct URLSessionHTTPClientTests {
         }
     }
 
-    @Test func `endpoint builds request with query and headers`() throws {
+    @Test func test_endpoint_buildsRequestWithQueryAndHeaders() throws {
         let base = try #require(URL(string: "https://example.com"))
         let endpoint = Endpoint(
             path: "shops",

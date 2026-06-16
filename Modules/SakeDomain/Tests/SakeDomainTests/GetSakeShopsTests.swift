@@ -3,7 +3,7 @@ import Testing
 @testable import SakeDomain
 
 struct GetSakeShopsTests {
-    @Test func `get sake shops when repository succeeds returns shops`() async throws {
+    @Test func test_getSakeShops_whenRepositorySucceeds_returnsShops() async throws {
         let shops = try [makeShop(name: "Endo Brewery")]
         let repository = StubSakeShopRepository(outcome: .success(shops))
         let sut = GetSakeShops(repository: repository)
@@ -14,7 +14,7 @@ struct GetSakeShopsTests {
         #expect(repository.callCount == 1)
     }
 
-    @Test func `get sake shops when repository throws propagates sake error`() async {
+    @Test func test_getSakeShops_whenRepositoryThrows_propagatesSakeError() async {
         let repository = StubSakeShopRepository(outcome: .failure(SakeError.offline))
         let sut = GetSakeShops(repository: repository)
 
@@ -23,7 +23,7 @@ struct GetSakeShopsTests {
         }
     }
 
-    @Test func `synthesized ID is deterministic and name bearing`() {
+    @Test func test_synthesizedID_isDeterministicAndNameBearing() {
         let coordinate = Coordinate(latitude: 36.644257, longitude: 138.18668)
 
         let first = SakeShop.synthesizedID(name: "信州スシサカバ 寿しなの", coordinate: coordinate)
