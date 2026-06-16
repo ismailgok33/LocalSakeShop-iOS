@@ -3,6 +3,9 @@ import SakeDomain
 /// Dedicated test double for `SakeShopRepository`, kept in its own file (not inline in a test).
 /// SakeDomain's own tests use a local double to avoid a package cycle with the shared
 /// `SakeTestSupport` (which itself depends on SakeDomain).
+///
+/// `@unchecked Sendable` is safe here: each test owns its own instance and drives it from a single
+/// task, so `outcome`/`callCount` are never accessed concurrently.
 final class StubSakeShopRepository: SakeShopRepository, @unchecked Sendable {
     enum Outcome {
         case success([SakeShop])

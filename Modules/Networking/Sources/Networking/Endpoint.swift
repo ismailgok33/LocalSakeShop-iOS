@@ -22,7 +22,7 @@ public struct Endpoint: Sendable, Equatable {
     public func request(baseURL: URL) throws -> HTTPRequest {
         let resolved = baseURL.appendingPathComponent(path)
         guard var components = URLComponents(url: resolved, resolvingAgainstBaseURL: false) else {
-            throw HTTPError.invalidResponse
+            throw HTTPError.invalidRequest
         }
         if !queryItems.isEmpty {
             // Sorted for deterministic URLs (testable, cache-friendly).
@@ -31,7 +31,7 @@ public struct Endpoint: Sendable, Equatable {
                 .sorted { $0.name < $1.name }
         }
         guard let url = components.url else {
-            throw HTTPError.invalidResponse
+            throw HTTPError.invalidRequest
         }
         return HTTPRequest(url: url, method: method, headers: headers, body: nil)
     }

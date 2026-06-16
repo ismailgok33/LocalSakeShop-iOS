@@ -3,6 +3,7 @@ public enum HTTPError: Error, Equatable, Sendable {
     case offline
     case timeout
     case status(Int)
+    case invalidRequest
     case invalidResponse
     case transport
 }

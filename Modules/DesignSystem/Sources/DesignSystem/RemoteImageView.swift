@@ -14,6 +14,7 @@ public struct RemoteImageView: View {
 
     public var body: some View {
         content
+            .clipShape(.rect(cornerRadius: Radius.md))
             .task(id: url) { await reload() }
     }
 

@@ -5,6 +5,8 @@ decoding). Sake-agnostic and platform-agnostic — no domain types, no MapKit/Sa
 
 ## Public surface
 - **Tokens:** `Spacing`, `Typography`, `SemanticColor`, `Radius` — no magic number escapes this module.
+  The full scales are public API for consumers (features wire them in M4); not every value is consumed
+  internally yet.
 - **Components:**
   - `StarRatingView(rating:outOf:)` — partial stars + a combined VoiceOver label "N out of 5 stars".
     The math/label live in the testable `StarRating` enum.

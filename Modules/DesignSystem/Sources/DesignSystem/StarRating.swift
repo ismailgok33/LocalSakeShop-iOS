@@ -10,12 +10,13 @@ public enum StarRating {
         }
     }
 
-    /// VoiceOver label, e.g. "4 out of 5 stars" or "4.3 out of 5 stars".
+    /// Localized VoiceOver label, e.g. "4 out of 5 stars". Routed through the localization system so
+    /// the JA String Catalog in M7 can translate it (catalog-ready, not a verbatim literal).
     public static func accessibilityLabel(for rating: Double, outOf total: Int = 5) -> String {
         let clamped = min(max(rating, 0), Double(total))
         let formatted = clamped.rounded() == clamped
             ? String(Int(clamped))
             : String(format: "%.1f", clamped)
-        return "\(formatted) out of \(total) stars"
+        return String(localized: "\(formatted) out of \(total) stars", comment: "Star rating VoiceOver label")
     }
 }
