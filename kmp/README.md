@@ -13,12 +13,23 @@ sources are two renderings of one spec, not a port. The Swift↔Kotlin mapping t
   `ShopMapper` (synthesized id, `[lat,lng]` array, http→https, rating clamp).
 
 ## Verifying it compiles
-The pure-domain layer is compile-verified with the Kotlin compiler alone — no Gradle or Android SDK:
+Both layers are compile-verified with the Kotlin compiler alone — no Gradle or Android SDK.
 
+**Domain** (pure Kotlin, no dependencies):
 ```bash
 kotlinc shared/src/commonMain/kotlin/com/localsakeshop/shared/domain/*.kt -d /tmp/sake-domain.jar
 ```
 
-The data layer adds `kotlinx.serialization`; the full module (JVM + iOS targets) builds with
-`./gradlew :shared:build` once a Gradle wrapper is added. Standing up the complete Android/KMP app from
-these specs is the roadmap item — this module is the evidence that the architecture re-renders cleanly.
+**Domain + data** (the `@Serializable` DTO needs the kotlinx.serialization compiler plugin — bundled with
+Kotlin — plus the core runtime on the classpath; the run emits a generated `ShopDTO$$serializer`):
+```bash
+PLUGIN=$(find "$(dirname "$(dirname "$(readlink -f "$(command -v kotlinc)")")")" -name 'kotlin-serialization-compiler-plugin.jar' | head -1)
+curl -sSLo /tmp/kxser-core.jar \
+  https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.jar
+kotlinc $(find shared/src/commonMain/kotlin -name '*.kt') \
+  -classpath /tmp/kxser-core.jar -Xplugin="$PLUGIN" -d /tmp/sake-shared.jar
+```
+
+The full module (JVM + iOS targets) builds with `./gradlew :shared:build` once a Gradle wrapper is added.
+Standing up the complete Android/KMP app from these specs is the roadmap item — this module is the
+evidence that the architecture re-renders cleanly.

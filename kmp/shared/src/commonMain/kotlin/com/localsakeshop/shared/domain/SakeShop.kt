@@ -23,7 +23,10 @@ data class SakeShop(
         /**
          * Deterministic, stable identity for a shop with no `id` in the source data. Keeps
          * letters/digits of any script (so CJK names survive — `Char.isLetterOrDigit()` matches the
-         * Swift `CharacterSet.alphanumerics`) and appends the coordinate. Mirrors `SakeShop.synthesizedID`.
+         * Swift `CharacterSet.alphanumerics`) and appends the coordinate. Renders
+         * `SakeShop.synthesizedID`; the Swift version additionally applies NFKC compatibility mapping
+         * (`precomposedStringWithCompatibilityMapping`), which `commonMain` lacks without a multiplatform
+         * Unicode library — slugs match for the sample data, which has no compatibility-decomposable input.
          */
         fun synthesizedId(name: String, coordinate: Coordinate): String {
             val slug = name.lowercase()
@@ -35,11 +38,14 @@ data class SakeShop(
             return "$slug-${fiveDecimals(coordinate.latitude)}-${fiveDecimals(coordinate.longitude)}"
         }
 
-        /** Formats to 5 decimals without platform string APIs, keeping this `commonMain`-pure. */
+        /** Formats to 5 decimals (sign-preserving) without platform string APIs, keeping this
+         *  `commonMain`-pure and matching Swift's `String(format: "%.5f", …)`. */
         private fun fiveDecimals(value: Double): String {
             val scaled = round(value * 100_000.0).toLong()
-            val frac = abs(scaled % 100_000).toString().padStart(5, '0')
-            return "${scaled / 100_000}.$frac"
+            val sign = if (scaled < 0) "-" else ""
+            val magnitude = abs(scaled)
+            val frac = (magnitude % 100_000).toString().padStart(5, '0')
+            return "$sign${magnitude / 100_000}.$frac"
         }
     }
 }

@@ -18,8 +18,8 @@ final class ShopDetailSnapshotTests: XCTestCase {
         assertViewSnapshot(detailScreen(for: DetailSnapshotFixture.withoutWebsite), size: phoneSize)
     }
 
-    /// R4.3: the detail screen at the largest accessibility Dynamic Type size — CJK title, description,
-    /// and the address link wrap to multiple lines inside the ScrollView without truncating.
+    /// R4.3: the detail screen at the largest accessibility Dynamic Type size — the CJK title and the
+    /// CJK address link wrap to multiple lines inside the ScrollView without truncating.
     func test_detail_dynamicTypeAccessibilityXXXL_noTruncation() {
         assertViewSnapshot(
             detailScreen(for: DetailSnapshotFixture.withWebsite).dynamicTypeSize(.accessibility5),
