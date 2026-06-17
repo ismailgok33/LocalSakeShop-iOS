@@ -22,5 +22,12 @@ skill adds the judgement checks a regex can't make.
    in the same change. New public API without a spec entry → FAIL.
 5. **Conventional Commit** message proposed.
 
+## Record evidence (this unlocks the commit gate)
+On a PASS, record it so `.githooks/pre-commit` will allow the commit:
+```
+bash .githooks/record-review.sh pre-commit PASS "<one-line summary>"
+```
+The evidence is keyed to the current staged diff, so staging more changes invalidates it — review then.
+
 ## Done when
-All five checks pass, or the failures are reported with concrete fixes.
+All five checks pass **and** the PASS is recorded, or the failures are reported with concrete fixes.

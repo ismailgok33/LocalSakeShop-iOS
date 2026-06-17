@@ -24,5 +24,13 @@ Operates the **Verify** phase. Be skeptical; assume there are violations and fin
 - **Testing:** acceptance criteria covered; mocks in dedicated files.
 - **Naming / one-type-per-file / duplication.**
 
+## Record evidence (this unlocks the push gate)
+On a PASS, record it so `.githooks/pre-push` will allow the push:
+```
+bash .githooks/record-review.sh ios-review PASS "<one-line summary>"
+```
+The evidence is keyed to HEAD, so a new commit invalidates it — re-review after fixes.
+
 ## Done when
-Every checklist item is judged with file:line evidence and a single PASS/FAIL verdict is given.
+Every checklist item is judged with file:line evidence, a single PASS/FAIL verdict is given, **and** a
+PASS is recorded.
