@@ -14,6 +14,8 @@ packages, not here, so a role-based split fits better than Atoms/Molecules/Organ
 - **Tokens:** `Spacing`, `Typography`, `SemanticColor`, `Radius` — no magic number escapes this module.
   The full scales are public API for consumers (features wire them in M4); not every value is consumed
   internally yet.
+- **State:** `ViewState<Value>` (`loading`/`loaded`/`empty`/`error`) + `UserFacingError` (localized
+  message + `isRetryable`) — sake-agnostic; feature ViewModels map `SakeError` → `UserFacingError`.
 - **Components:**
   - `StarRatingView(rating:outOf:)` — partial stars + a combined VoiceOver label "N out of 5 stars".
     The math/label live in the testable `StarRating` enum.
