@@ -40,6 +40,9 @@ packages:
     path: Modules/ShopListFeature
   ShopDetailFeature:
     path: Modules/ShopDetailFeature
+  SnapshotTesting:
+    url: https://github.com/pointfreeco/swift-snapshot-testing
+    from: "1.17.0"
 
 targets:
   LocalSakeShop:
@@ -79,12 +82,40 @@ targets:
       - package: Networking
       - package: DesignSystem
 
+  LocalSakeShopSnapshotTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: LocalSakeShopSnapshotTests
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - package: DesignSystem
+      - package: SakeDomain
+      - package: ShopDetailFeature
+      - package: SnapshotTesting
+        product: SnapshotTesting
+
+  LocalSakeShopUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: LocalSakeShopUITests
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: LocalSakeShop
+
 schemes:
   LocalSakeShop:
     build:
       targets:
         LocalSakeShop: all
         LocalSakeShopTests: [test]
+        LocalSakeShopSnapshotTests: [test]
+        LocalSakeShopUITests: [test]
     run:
       config: Debug
     test:
@@ -92,6 +123,8 @@ schemes:
       gatherCoverageData: true
       targets:
         - LocalSakeShopTests
+        - LocalSakeShopSnapshotTests
+        - LocalSakeShopUITests
     profile:
       config: Release
     analyze:

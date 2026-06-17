@@ -87,9 +87,11 @@ App-target unit tests, Swift Testing (`@Test`, `#expect`/`#require`), named
 - `test_repository_remoteFailure_fallsBackToBundled_inAppContext` — a failing remote + a real
   `BundledShopDataSource()` returns the 10 bundled shops, proving `Bundle.module` embeds in the app.
 
-The XCUITest main-flow + snapshot/screenshots are **deferred to M6** (consistent with how
-[`shop-detail.md`](shop-detail.md) / [`design-system.md`](design-system.md) defer simulator-hosted
-pixel baselines until CI exists).
+Snapshot baselines + the XCUITest main-flow land in **M6**: `LocalSakeShopSnapshotTests` (DesignSystem
+components + `ShopDetailView` states) and `LocalSakeShopUITests` (`test_listLoads_tapRow_showsDetail_thenBack`).
+The UI test launches with the `--uitests` argument (see `LaunchArgument`), which makes
+`CompositionRoot(forceBundledData:)` serve the offline bundled source — a deterministic, network-free
+flow. Snapshot baselines are renderer-pinned to the dev simulator (see [ADR-0004](../adr/0004-swift-testing-and-snapshots.md)).
 
 ## Test doubles (local — App test target)
 - A local **failing `ShopDataSource` stub** (each in its own file, not inline — CLAUDE.md) for the
