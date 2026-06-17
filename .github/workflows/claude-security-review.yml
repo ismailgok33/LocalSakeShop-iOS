@@ -1,0 +1,38 @@
+# Claude-powered /security-review, path-filtered to the security-sensitive surfaces
+# (networking, payload parsing, URL handling, ATS/Info.plist, Maps/Safari openers) — CLAUDE.md cadence.
+# Dormant until opted in: set repo variable CLAUDE_CI=true and secret ANTHROPIC_API_KEY.
+name: Claude — security review
+
+on:
+  pull_request:
+    paths:
+      - "Modules/Networking/**"
+      - "Modules/SakeData/**"
+      - "LocalSakeShop/Services/**"
+      - "LocalSakeShop/Composition/AppConfiguration.swift"
+      - "project.yml"
+      - "tech_specs/02-data-contract.md"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  security-review:
+    name: /security-review
+    if: ${{ vars.CLAUDE_CI == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Run the /security-review skill over this pull request's changes. Focus on the data path:
+            transport/TLS, ATS posture (no global NSAppTransportSecurity disable), payload decoding and
+            the http->https upgrade, URL construction, and the SFSafariViewController / MKMapItem openers.
+            Post findings as a PR review; if there are none, say so explicitly.
+          claude_args: "--max-turns 25"
