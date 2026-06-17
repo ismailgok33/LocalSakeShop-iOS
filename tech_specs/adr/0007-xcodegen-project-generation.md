@@ -30,8 +30,9 @@ ATS stays secure by default, coherent with [ADR-0002](0002-remote-plus-offline-f
 
 ## Consequences
 - Committing a generated artifact is a deliberate trade (reviewer convenience > "never commit generated
-  files"). We mitigate drift by keeping `project.yml` authoritative and documenting the regenerate
-  command in the README and [`modules/app.md`](../modules/app.md).
+  files"). We mitigate drift by keeping `project.yml` authoritative and documenting the
+  `xcodegen generate` regenerate command in [`modules/app.md`](../modules/app.md) (and in the README at
+  the Document phase, M8).
 - New files added under a globbed source directory require a `xcodegen generate` to appear in the
   project.
 - This is the project's **first `.xcodeproj` ↔ SPM integration point**; the contract for that wiring

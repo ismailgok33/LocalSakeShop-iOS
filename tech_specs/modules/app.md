@@ -4,7 +4,9 @@
 ShopListFeature, ShopDetailFeature (DesignSystem transitively). The **only** place where construction
 and wiring live (no singletons elsewhere — CLAUDE.md rule 6). The app target exposes **no public API to
 consumers**: its types are `internal`; it is the root of the graph, not a library. Project generated
-via XcodeGen ([ADR-0007](../adr/0007-xcodegen-project-generation.md)).
+via XcodeGen ([ADR-0007](../adr/0007-xcodegen-project-generation.md)) — `project.yml` is the source of
+truth; after any structural change (new file/target/dependency) regenerate the `.xcodeproj` with
+`xcodegen generate`.
 
 ## Public surface
 None. The App is the composition root, not a dependency. All types below are `internal`.
