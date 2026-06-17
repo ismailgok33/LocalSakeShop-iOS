@@ -90,3 +90,22 @@ jobs:
           node-version: "22"
       - name: Run validate_shop_payload unit tests
         run: node mcp/validate-shop-payload/test.mjs
+
+  package-tests:
+    # The app scheme's xcodebuild test only covers the app-target bundles; the 35 package-level unit
+    # tests (domain/data/networking/design/feature logic) live in the SPM packages and run via
+    # `swift test`. This matrix makes CI a real guarantee for them too. (No space-in-path on the runner.)
+    name: Package tests
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [Networking, SakeDomain, DesignSystem, SakeData, ShopListFeature, ShopDetailFeature]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Select latest stable Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: swift test — ${{ matrix.package }}
+        run: swift test --package-path "Modules/${{ matrix.package }}"
