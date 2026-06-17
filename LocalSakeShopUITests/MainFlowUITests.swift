@@ -39,4 +39,31 @@ final class MainFlowUITests: XCTestCase {
             "Back should return to the shop list"
         )
     }
+
+    /// Verifies the two *interpolated* VoiceOver strings actually resolve to Japanese at runtime — the
+    /// star rating ("%@ out of %lld stars") and the detail photo ("Photo of %@"). These labels are not
+    /// rendered text (snapshots can't catch them), so this is their definitive check + regression guard.
+    @MainActor
+    func test_interpolatedAccessibilityLabels_localizeToJapanese() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitests", "-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
+        app.launch()
+
+        // The combined row label includes the star-rating label; in Japanese it reads "…つ星…".
+        let kadodeRow = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Kadode")).firstMatch
+        XCTAssertTrue(kadodeRow.waitForExistence(timeout: 10), "Kadode row should exist")
+        XCTAssertTrue(
+            kadodeRow.label.contains("つ星"),
+            "Star-rating a11y label should be Japanese (…つ星…); got: \(kadodeRow.label)"
+        )
+        kadodeRow.tap()
+
+        // The detail hero image label "Photo of <name>" should read "…の写真" in Japanese.
+        let japanesePhotoLabel = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "の写真")).firstMatch
+        XCTAssertTrue(
+            japanesePhotoLabel.waitForExistence(timeout: 5),
+            "Detail photo a11y label should be Japanese (…の写真)"
+        )
+    }
 }
