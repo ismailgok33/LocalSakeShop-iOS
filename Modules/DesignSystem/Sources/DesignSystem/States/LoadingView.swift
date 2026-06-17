@@ -7,12 +7,12 @@ public struct LoadingView: View {
     public var body: some View {
         VStack(spacing: Spacing.md) {
             ProgressView()
-            Text("Loading…")
+            Text("Loading…", bundle: .module)
                 .font(Typography.caption)
                 .foregroundStyle(SemanticColor.secondaryText)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Loading")
+        .accessibilityLabel(Text("Loading", bundle: .module))
     }
 }

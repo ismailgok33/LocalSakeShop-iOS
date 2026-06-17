@@ -17,7 +17,11 @@ public struct ShopDetailView: View {
                 RemoteImageView(url: viewModel.pictureURL)
                     .frame(maxWidth: .infinity)
                     .frame(height: imageHeight)
-                    .accessibilityLabel(Text("Photo of \(viewModel.name)", comment: "Detail image label."))
+                    .accessibilityLabel(Text(
+                        "Photo of \(viewModel.name)",
+                        bundle: .module,
+                        comment: "Detail image label."
+                    ))
 
                 Text(viewModel.name)
                     .font(Typography.title)

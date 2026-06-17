@@ -18,8 +18,10 @@ public struct ErrorStateView: View {
             Text(message)
                 .font(Typography.body)
                 .multilineTextAlignment(.center)
-            Button("Retry", action: retry)
-                .buttonStyle(.borderedProminent)
+            Button(action: retry) {
+                Text("Retry", bundle: .module)
+            }
+            .buttonStyle(.borderedProminent)
         }
         .padding(Spacing.lg)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

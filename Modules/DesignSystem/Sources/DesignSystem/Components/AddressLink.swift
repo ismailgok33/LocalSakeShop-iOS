@@ -21,6 +21,6 @@ public struct AddressLink: View {
             }
             .font(Typography.body)
         }
-        .accessibilityHint("Opens in Maps")
+        .accessibilityHint(Text("Opens in Maps", bundle: .module))
     }
 }

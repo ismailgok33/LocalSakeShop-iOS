@@ -17,6 +17,10 @@ public enum StarRating {
         let formatted = clamped.rounded() == clamped
             ? String(Int(clamped))
             : String(format: "%.1f", clamped)
-        return String(localized: "\(formatted) out of \(total) stars", comment: "Star rating VoiceOver label")
+        return String(
+            localized: "\(formatted) out of \(total) stars",
+            bundle: .module,
+            comment: "Star rating VoiceOver label"
+        )
     }
 }
