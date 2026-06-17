@@ -11,16 +11,27 @@
 ## Behavior
 - `load()`: set `.loading` → call the use case → `.loaded(shops)` / `.empty` (zero shops) /
   `.error(UserFacingError)`.
-- Each row shows name + address + `StarRatingView`. Tapping a row calls `onSelect(shop)`; navigation is
-  owned by the App composition root, not the feature.
+- Each row shows name + address + `StarRatingView` (via DesignSystem's `ShopRowView`). Tapping a row
+  calls `onSelect(shop)`; navigation is owned by the App composition root, not the feature.
+
+### `SakeError` → `UserFacingError` mapping (owned here)
+The feature is the only layer that knows both the domain error taxonomy and the UI error model, so the
+mapping lives in `UserFacingError+SakeError.swift`. Messages use `String(localized:)` (catalog-ready;
+the JA catalog lands in M7). All cases are `isRetryable: true` (re-loading the list is always safe):
+`.offline` → "No internet connection", `.server` → "The server had a problem",
+`.decoding` → "Couldn't load the shops", `.unknown` → "Something went wrong". Non-`SakeError` throws map
+to the `.unknown` message so no raw error reaches the UI.
 
 ## done = these tests
 - `test_shopListViewModel_loadSuccess_setsLoaded`
 - `test_shopListViewModel_loadEmpty_setsEmpty`
 - `test_shopListViewModel_loadFailure_setsError`
 - `test_shopListViewModel_retry_reloads`
-- `test_shopList_rendersNameAddressRating` (snapshot)
-- `test_shopList_tapRow_invokesOnSelect`
+- `test_shopList_rendersNameAddressRating` (snapshot) — **deferred to M6** (same decision as DesignSystem:
+  iOS-accurate pixel baselines, default + Dynamic Type XXL / light+dark, run on the simulator once CI
+  exists). VM logic above runs now in the fast `swift test` loop; a `#Preview` per state ships now.
+- `test_shopList_tapRow_invokesOnSelect` — **deferred to M6** (reliably exercising a `List` row tap needs
+  the simulator host / XCUITest; the `onSelect` wiring is covered by the App's main-flow UI test in M5).
 
 ## Mocks (SakeTestSupport)
 - `MockSakeShopRepository` injected into a real `GetSakeShops`.
