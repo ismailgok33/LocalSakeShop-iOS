@@ -1,0 +1,34 @@
+# Claude-powered /eval — the prompt-regression gate. Runs the golden-set + LLM-as-judge suite
+# whenever the pipeline's prompts/specs change (CLAUDE.md cadence table).
+# Dormant until opted in: set repo variable CLAUDE_CI=true and secret ANTHROPIC_API_KEY.
+name: Claude — eval suite
+
+on:
+  pull_request:
+    paths:
+      - ".claude/**"
+      - "evals/**"
+      - "CLAUDE.md"
+      - "mcp/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  eval:
+    name: /eval
+    if: ${{ vars.CLAUDE_CI == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Run the /eval skill over all suites under evals/. Score each golden case with the
+            LLM-as-judge rubric against CLAUDE.md, compute the aggregate, and compare to
+            evals/thresholds.json. Post the results table as a PR comment and call out any suite that
+            regresses below threshold as a blocking concern.
+          claude_args: "--max-turns 30"

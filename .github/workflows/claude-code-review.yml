@@ -1,0 +1,35 @@
+# Claude-powered /code-review on code PRs (CLAUDE.md cadence table).
+# Dormant until opted in: set repo variable CLAUDE_CI=true and secret ANTHROPIC_API_KEY.
+# When the variable is unset the job is SKIPPED (neutral — never blocks a merge).
+# The same review is also enforced locally via the pre-push /ios-review gate.
+name: Claude — code review
+
+on:
+  pull_request:
+    paths:
+      - "**/*.swift"
+      - "project.yml"
+      - "Modules/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  code-review:
+    name: /code-review
+    if: ${{ vars.CLAUDE_CI == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Review the changes in this pull request with the /code-review skill, judged against
+            CLAUDE.md and tech_specs/. Post the findings as a single PR review grouped by severity
+            (must-fix / should-fix / nit). Be concise and skip stylistic nits the linter already covers.
+          claude_args: "--max-turns 25"

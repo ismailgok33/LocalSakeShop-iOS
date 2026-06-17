@@ -14,4 +14,9 @@ Unit tests in **Swift Testing** (`@Test`, `#expect`/`#require`); view tests via
 ## Consequences
 - Modern, expressive tests; dedicated mocks satisfy the rubric explicitly.
 - One external dependency, justified and test-scoped (keeps the minimal-deps stance intact).
-- Snapshot baselines recorded on first run; CI runs all three layers (M6).
+- Snapshot baselines are recorded on first run and committed. They are **renderer-pinned to the dev
+  simulator**, so a different Xcode/iOS would produce sub-pixel diffs — hence they run **locally and in
+  the pre-push gate**, and CI (M6) **skips** the snapshot layer while running the unit + UI (XCUITest)
+  layers plus lint/format and the MCP-tool tests. Async views (`RemoteImageView`'s loaded state) are not
+  snapshotted (not deterministic under synchronous capture); its placeholder is covered via
+  `ShopDetailView`. Live light/dark + Dynamic-Type snapshot coverage is a documented "what's next."

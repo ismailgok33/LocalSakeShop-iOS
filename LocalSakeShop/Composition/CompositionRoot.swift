@@ -15,17 +15,20 @@ final class CompositionRoot {
     private let cache: ShopCache
     private let mapsOpener: any MapsOpening
     private let webOpener: any WebOpening
+    private let forceBundledData: Bool
 
     init(
         httpClient: any HTTPClient = URLSessionHTTPClient(),
         cache: ShopCache = ShopCache(),
         mapsOpener: any MapsOpening = MapItemMapsOpener(),
-        webOpener: any WebOpening = SafariWebOpener()
+        webOpener: any WebOpening = SafariWebOpener(),
+        forceBundledData: Bool = false
     ) {
         self.httpClient = httpClient
         self.cache = cache
         self.mapsOpener = mapsOpener
         self.webOpener = webOpener
+        self.forceBundledData = forceBundledData
     }
 
     /// Builds the shop-list view model over a fresh repository sharing the app-lifetime cache.
@@ -42,7 +45,7 @@ final class CompositionRoot {
     /// the bundled source is used directly so the app still works fully offline.
     private func makeRepository() -> DefaultSakeShopRepository {
         let bundled = BundledShopDataSource()
-        guard let baseURL = AppConfiguration.remoteShopsBaseURL else {
+        guard !forceBundledData, let baseURL = AppConfiguration.remoteShopsBaseURL else {
             return DefaultSakeShopRepository(remote: bundled, bundled: bundled, cache: cache)
         }
         let remote = RemoteShopDataSource(

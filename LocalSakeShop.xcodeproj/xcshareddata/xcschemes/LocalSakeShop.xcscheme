@@ -29,9 +29,37 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "13B6CCEADB049757A74C27AC"
+               BuildableName = "LocalSakeShopSnapshotTests.xctest"
+               BlueprintName = "LocalSakeShopSnapshotTests"
+               ReferencedContainer = "container:LocalSakeShop.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "4053CD6A8E05458A45EF0DCF"
                BuildableName = "LocalSakeShopTests.xctest"
                BlueprintName = "LocalSakeShopTests"
+               ReferencedContainer = "container:LocalSakeShop.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "18B4C5E0213F48460BE1828D"
+               BuildableName = "LocalSakeShopUITests.xctest"
+               BlueprintName = "LocalSakeShopUITests"
                ReferencedContainer = "container:LocalSakeShop.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -62,6 +90,28 @@
                BlueprintIdentifier = "4053CD6A8E05458A45EF0DCF"
                BuildableName = "LocalSakeShopTests.xctest"
                BlueprintName = "LocalSakeShopTests"
+               ReferencedContainer = "container:LocalSakeShop.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "13B6CCEADB049757A74C27AC"
+               BuildableName = "LocalSakeShopSnapshotTests.xctest"
+               BlueprintName = "LocalSakeShopSnapshotTests"
+               ReferencedContainer = "container:LocalSakeShop.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "18B4C5E0213F48460BE1828D"
+               BuildableName = "LocalSakeShopUITests.xctest"
+               BlueprintName = "LocalSakeShopUITests"
                ReferencedContainer = "container:LocalSakeShop.xcodeproj">
             </BuildableReference>
          </TestableReference>
