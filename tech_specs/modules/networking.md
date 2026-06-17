@@ -23,6 +23,9 @@
 - `test_send_timeout_throwsTimeout`
 - `test_endpoint_buildsRequestWithQueryAndHeaders`
 
-## Mocks (SakeTestSupport)
-- `MockHTTPClient` — stubbable response/error + captured-request spy.
-- `URLProtocolStub` — for `URLSessionHTTPClient` integration tests.
+## Test doubles
+- `URLProtocolStub` — stubs `URLSession` for `URLSessionHTTPClient` tests. Networking keeps a **local**
+  copy (it must not depend on the domain-coupled `SakeTestSupport`); `SakeTestSupport` ships a reusable
+  copy for SakeData's `RemoteShopDataSource` tests.
+- A `MockHTTPClient` (stub conforming to `HTTPClient`) can live in `SakeTestSupport` if a consumer needs
+  to fake the client directly; SakeData currently tests through `URLProtocolStub`, so it isn't built yet.
