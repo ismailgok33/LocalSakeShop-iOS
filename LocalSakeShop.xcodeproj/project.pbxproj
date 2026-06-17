@@ -6,133 +6,365 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		12C90F9414879DD5F73A45ED /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 25C0CA4DF5B359184EDC8797 /* Assets.xcassets */; };
+		16D7CFACCB6D670267B2F779 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31D2595171A90CB7A0957818 /* AppRouter.swift */; };
+		2F352354A2DB750BA5D01DA4 /* SakeData in Frameworks */ = {isa = PBXBuildFile; productRef = B449039DD0F542642F7BF07A /* SakeData */; };
+		351CBBE887673B3BD7B4AFFE /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77585D104CC3AEF627B5DA1D /* RootView.swift */; };
+		420CBEE51B84BBBE4DD4FE4E /* AppRouterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B5F2F706B728CCB11C56D8E /* AppRouterTests.swift */; };
+		43B925412E3C625096545CE2 /* LocalSakeShopApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18BFDCEC25B25A666DA92B09 /* LocalSakeShopApp.swift */; };
+		46639EEC1ADDB707D91A0791 /* RepositoryFallbackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ED45F888B6561A1F8DAE7E4 /* RepositoryFallbackTests.swift */; };
+		69343F3FEE726E37AD24953A /* AppConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB12EE776C30205587BC0515 /* AppConfigurationTests.swift */; };
+		705905233F5CF903B9849A17 /* SakeData in Frameworks */ = {isa = PBXBuildFile; productRef = 5AB4519B4170BE510F33918A /* SakeData */; };
+		722C9A23E660D19C1CFB3E5D /* ShopDetailFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EDE1C80148EB5D8A10937338 /* ShopDetailFeature */; };
+		765A99A6E237C46AA04F400E /* SakeShopFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2060F711F1E088E511A8E799 /* SakeShopFixtures.swift */; };
+		7994FB0D8F6CE567B732A098 /* Networking in Frameworks */ = {isa = PBXBuildFile; productRef = CA138E7BAE8FFFC28C3AD83C /* Networking */; };
+		884862AE06989321B27D17FF /* CompositionRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30C51F61401994AF6AF1FA6 /* CompositionRoot.swift */; };
+		89F3604C7DE5CE9EA05C31DB /* SakeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 3EB6BE82FEE24C5C73ACFC87 /* SakeDomain */; };
+		A14C3D2797175ABFAEDBC6BF /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 88F972C15C817FE01D9D0F99 /* DesignSystem */; };
+		A7FAAA48ADC3A690138357AC /* SafariWebOpener.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71D15D6424EA36F405E866F /* SafariWebOpener.swift */; };
+		AE6712C410030877420FCE98 /* MapItemMapsOpener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A3BB9083991B881540C642D /* MapItemMapsOpener.swift */; };
+		B01AD30438527A55A03EAEDE /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D20830F6F3E50B76C246A /* AppConfiguration.swift */; };
+		C46DBAEA3AF9E38D8B1DAA1A /* FailingShopDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8313CA84E57043F6988295B /* FailingShopDataSource.swift */; };
+		CE71A550CD08F14F493F3729 /* Route.swift in Sources */ = {isa = PBXBuildFile; fileRef = 743DD33C89167A63316FE467 /* Route.swift */; };
+		D0BCF6A81A8D417C46701C68 /* Networking in Frameworks */ = {isa = PBXBuildFile; productRef = 11EA994D3CBCAF248B904024 /* Networking */; };
+		D5609AABB14013A05A36A9ED /* SakeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = ACA1C0F052CAB9442808C61E /* SakeDomain */; };
+		EFF17F4FD63F0495BD8AA68B /* ShopListFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 56731008B6B5EB39599FFF56 /* ShopListFeature */; };
+		F6715F74691BE672A1222B8E /* CompositionRootTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E7BF030E3676B55D803EBC /* CompositionRootTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AE0E9B1840E3EB0661B7D2A3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DEBFFC5342ADDB823741D1FF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 30F7D40B18B9F9447A682C9F;
+			remoteInfo = LocalSakeShop;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
-		17CE50142FE106B5009A3F1A /* LocalSakeShop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LocalSakeShop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		072890C1EBF37CB0B0A5D3F8 /* ShopDetailFeature */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ShopDetailFeature; path = Modules/ShopDetailFeature; sourceTree = SOURCE_ROOT; };
+		0B5F2F706B728CCB11C56D8E /* AppRouterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouterTests.swift; sourceTree = "<group>"; };
+		18BFDCEC25B25A666DA92B09 /* LocalSakeShopApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalSakeShopApp.swift; sourceTree = "<group>"; };
+		1B4A5F387F685FA442649D63 /* SakeData */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SakeData; path = Modules/SakeData; sourceTree = SOURCE_ROOT; };
+		2060F711F1E088E511A8E799 /* SakeShopFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SakeShopFixtures.swift; sourceTree = "<group>"; };
+		25C0CA4DF5B359184EDC8797 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		31D2595171A90CB7A0957818 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		40E84361AE65AAFB228C562B /* ShopListFeature */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ShopListFeature; path = Modules/ShopListFeature; sourceTree = SOURCE_ROOT; };
+		49C8B081812F18533D061EC6 /* Networking */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Networking; path = Modules/Networking; sourceTree = SOURCE_ROOT; };
+		5ED45F888B6561A1F8DAE7E4 /* RepositoryFallbackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepositoryFallbackTests.swift; sourceTree = "<group>"; };
+		62778EB017A92BC9C8C71A04 /* LocalSakeShopTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LocalSakeShopTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		743DD33C89167A63316FE467 /* Route.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Route.swift; sourceTree = "<group>"; };
+		77585D104CC3AEF627B5DA1D /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		7A3BB9083991B881540C642D /* MapItemMapsOpener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapItemMapsOpener.swift; sourceTree = "<group>"; };
+		87E7BF030E3676B55D803EBC /* CompositionRootTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositionRootTests.swift; sourceTree = "<group>"; };
+		884CC4EFA7D3FB32CE52FD3A /* SakeDomain */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SakeDomain; path = Modules/SakeDomain; sourceTree = SOURCE_ROOT; };
+		8B7D20830F6F3E50B76C246A /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfiguration.swift; sourceTree = "<group>"; };
+		93C32AC55C38DC7CBA0F85BA /* LocalSakeShop.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LocalSakeShop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9D594C8C1CDD9A4CF3B96791 /* SakeTestSupport */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SakeTestSupport; path = Modules/SakeTestSupport; sourceTree = SOURCE_ROOT; };
+		A71D15D6424EA36F405E866F /* SafariWebOpener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebOpener.swift; sourceTree = "<group>"; };
+		C8313CA84E57043F6988295B /* FailingShopDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FailingShopDataSource.swift; sourceTree = "<group>"; };
+		CE007B16EC097867552297D6 /* DesignSystem */ = {isa = PBXFileReference; lastKnownFileType = folder; name = DesignSystem; path = Modules/DesignSystem; sourceTree = SOURCE_ROOT; };
+		F30C51F61401994AF6AF1FA6 /* CompositionRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositionRoot.swift; sourceTree = "<group>"; };
+		FB12EE776C30205587BC0515 /* AppConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfigurationTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		17CE50162FE106B5009A3F1A /* LocalSakeShop */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = LocalSakeShop;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
-
 /* Begin PBXFrameworksBuildPhase section */
-		17CE50112FE106B5009A3F1A /* Frameworks */ = {
+		D22C866054FE0BC5ED0D4267 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				89F3604C7DE5CE9EA05C31DB /* SakeDomain in Frameworks */,
+				705905233F5CF903B9849A17 /* SakeData in Frameworks */,
+				7994FB0D8F6CE567B732A098 /* Networking in Frameworks */,
+				A14C3D2797175ABFAEDBC6BF /* DesignSystem in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D399C4E0E91EB6162DB8AF7D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0BCF6A81A8D417C46701C68 /* Networking in Frameworks */,
+				D5609AABB14013A05A36A9ED /* SakeDomain in Frameworks */,
+				2F352354A2DB750BA5D01DA4 /* SakeData in Frameworks */,
+				EFF17F4FD63F0495BD8AA68B /* ShopListFeature in Frameworks */,
+				722C9A23E660D19C1CFB3E5D /* ShopDetailFeature in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		17CE500B2FE106B5009A3F1A = {
+		0685C3A6BD1AC3C64E9DCB56 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				17CE50162FE106B5009A3F1A /* LocalSakeShop */,
-				17CE50152FE106B5009A3F1A /* Products */,
+				CE007B16EC097867552297D6 /* DesignSystem */,
+				49C8B081812F18533D061EC6 /* Networking */,
+				1B4A5F387F685FA442649D63 /* SakeData */,
+				884CC4EFA7D3FB32CE52FD3A /* SakeDomain */,
+				9D594C8C1CDD9A4CF3B96791 /* SakeTestSupport */,
+				072890C1EBF37CB0B0A5D3F8 /* ShopDetailFeature */,
+				40E84361AE65AAFB228C562B /* ShopListFeature */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		5FC1FAE96FBA2B2EA44C2F66 /* Doubles */ = {
+			isa = PBXGroup;
+			children = (
+				C8313CA84E57043F6988295B /* FailingShopDataSource.swift */,
+			);
+			path = Doubles;
+			sourceTree = "<group>";
+		};
+		A849EEE86B1C3BB0DED0188F /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				31D2595171A90CB7A0957818 /* AppRouter.swift */,
+				77585D104CC3AEF627B5DA1D /* RootView.swift */,
+				743DD33C89167A63316FE467 /* Route.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		B99CC4747A75B8E04302DED0 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				2060F711F1E088E511A8E799 /* SakeShopFixtures.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		C41C8BE86F4BEB6FD4F216BF /* Composition */ = {
+			isa = PBXGroup;
+			children = (
+				8B7D20830F6F3E50B76C246A /* AppConfiguration.swift */,
+				F30C51F61401994AF6AF1FA6 /* CompositionRoot.swift */,
+			);
+			path = Composition;
+			sourceTree = "<group>";
+		};
+		C723C28F0AABA8D9E0B19D73 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				93C32AC55C38DC7CBA0F85BA /* LocalSakeShop.app */,
+				62778EB017A92BC9C8C71A04 /* LocalSakeShopTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CB58F28248AAB47AFB469A15 /* LocalSakeShopTests */ = {
+			isa = PBXGroup;
+			children = (
+				FB12EE776C30205587BC0515 /* AppConfigurationTests.swift */,
+				0B5F2F706B728CCB11C56D8E /* AppRouterTests.swift */,
+				87E7BF030E3676B55D803EBC /* CompositionRootTests.swift */,
+				5ED45F888B6561A1F8DAE7E4 /* RepositoryFallbackTests.swift */,
+				5FC1FAE96FBA2B2EA44C2F66 /* Doubles */,
+				B99CC4747A75B8E04302DED0 /* Support */,
+			);
+			path = LocalSakeShopTests;
+			sourceTree = "<group>";
+		};
+		D248CBF0534B40E519198215 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				7A3BB9083991B881540C642D /* MapItemMapsOpener.swift */,
+				A71D15D6424EA36F405E866F /* SafariWebOpener.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		D4016EB2949A0C505558F4D4 = {
+			isa = PBXGroup;
+			children = (
+				DF4BC4DABAD30A1D70BE66C0 /* LocalSakeShop */,
+				CB58F28248AAB47AFB469A15 /* LocalSakeShopTests */,
+				0685C3A6BD1AC3C64E9DCB56 /* Packages */,
+				C723C28F0AABA8D9E0B19D73 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		17CE50152FE106B5009A3F1A /* Products */ = {
+		DF4BC4DABAD30A1D70BE66C0 /* LocalSakeShop */ = {
 			isa = PBXGroup;
 			children = (
-				17CE50142FE106B5009A3F1A /* LocalSakeShop.app */,
+				25C0CA4DF5B359184EDC8797 /* Assets.xcassets */,
+				18BFDCEC25B25A666DA92B09 /* LocalSakeShopApp.swift */,
+				C41C8BE86F4BEB6FD4F216BF /* Composition */,
+				A849EEE86B1C3BB0DED0188F /* Navigation */,
+				D248CBF0534B40E519198215 /* Services */,
 			);
-			name = Products;
+			path = LocalSakeShop;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		17CE50132FE106B5009A3F1A /* LocalSakeShop */ = {
+		30F7D40B18B9F9447A682C9F /* LocalSakeShop */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 17CE501F2FE106B6009A3F1A /* Build configuration list for PBXNativeTarget "LocalSakeShop" */;
+			buildConfigurationList = 754A7F9380D65B7B6B43F4DB /* Build configuration list for PBXNativeTarget "LocalSakeShop" */;
 			buildPhases = (
-				17CE50102FE106B5009A3F1A /* Sources */,
-				17CE50112FE106B5009A3F1A /* Frameworks */,
-				17CE50122FE106B5009A3F1A /* Resources */,
+				C0536B6C6A0B5A9F1E24332B /* Sources */,
+				9244D3645CDC7D5A59C8DF71 /* Resources */,
+				D399C4E0E91EB6162DB8AF7D /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				17CE50162FE106B5009A3F1A /* LocalSakeShop */,
-			);
 			name = LocalSakeShop;
 			packageProductDependencies = (
+				11EA994D3CBCAF248B904024 /* Networking */,
+				ACA1C0F052CAB9442808C61E /* SakeDomain */,
+				B449039DD0F542642F7BF07A /* SakeData */,
+				56731008B6B5EB39599FFF56 /* ShopListFeature */,
+				EDE1C80148EB5D8A10937338 /* ShopDetailFeature */,
 			);
 			productName = LocalSakeShop;
-			productReference = 17CE50142FE106B5009A3F1A /* LocalSakeShop.app */;
+			productReference = 93C32AC55C38DC7CBA0F85BA /* LocalSakeShop.app */;
 			productType = "com.apple.product-type.application";
+		};
+		4053CD6A8E05458A45EF0DCF /* LocalSakeShopTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E899030EF1D17A1BF43B92FC /* Build configuration list for PBXNativeTarget "LocalSakeShopTests" */;
+			buildPhases = (
+				734B750E20305031A865CEC5 /* Sources */,
+				D22C866054FE0BC5ED0D4267 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				87246A28ECB1163097AA4B80 /* PBXTargetDependency */,
+			);
+			name = LocalSakeShopTests;
+			packageProductDependencies = (
+				3EB6BE82FEE24C5C73ACFC87 /* SakeDomain */,
+				5AB4519B4170BE510F33918A /* SakeData */,
+				CA138E7BAE8FFFC28C3AD83C /* Networking */,
+				88F972C15C817FE01D9D0F99 /* DesignSystem */,
+			);
+			productName = LocalSakeShopTests;
+			productReference = 62778EB017A92BC9C8C71A04 /* LocalSakeShopTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		17CE500C2FE106B5009A3F1A /* Project object */ = {
+		DEBFFC5342ADDB823741D1FF /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2650;
-				LastUpgradeCheck = 2650;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
 				TargetAttributes = {
-					17CE50132FE106B5009A3F1A = {
-						CreatedOnToolsVersion = 26.5;
-					};
 				};
 			};
-			buildConfigurationList = 17CE500F2FE106B5009A3F1A /* Build configuration list for PBXProject "LocalSakeShop" */;
+			buildConfigurationList = E1D4FA89521CC32A5595A053 /* Build configuration list for PBXProject "LocalSakeShop" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				Base,
+				en,
 			);
-			mainGroup = 17CE500B2FE106B5009A3F1A;
+			mainGroup = D4016EB2949A0C505558F4D4;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B804541ECAE41BF484D6773D /* XCLocalSwiftPackageReference "Modules/DesignSystem" */,
+				D21AA6F0DD0F43EB1D48AEBC /* XCLocalSwiftPackageReference "Modules/Networking" */,
+				9C5CFC1D4EA2E2BB271BE7BB /* XCLocalSwiftPackageReference "Modules/SakeData" */,
+				F15E3096A61198CBB7AB2C6E /* XCLocalSwiftPackageReference "Modules/SakeDomain" */,
+				0734D7DD1B2B197E523A7B14 /* XCLocalSwiftPackageReference "Modules/SakeTestSupport" */,
+				ECD81C6F756B0E5E5141279C /* XCLocalSwiftPackageReference "Modules/ShopDetailFeature" */,
+				2F9B58A7F7CB46C48A7A236C /* XCLocalSwiftPackageReference "Modules/ShopListFeature" */,
+			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 17CE50152FE106B5009A3F1A /* Products */;
+			productRefGroup = C723C28F0AABA8D9E0B19D73 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				17CE50132FE106B5009A3F1A /* LocalSakeShop */,
+				30F7D40B18B9F9447A682C9F /* LocalSakeShop */,
+				4053CD6A8E05458A45EF0DCF /* LocalSakeShopTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		17CE50122FE106B5009A3F1A /* Resources */ = {
+		9244D3645CDC7D5A59C8DF71 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				12C90F9414879DD5F73A45ED /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		17CE50102FE106B5009A3F1A /* Sources */ = {
+		734B750E20305031A865CEC5 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				69343F3FEE726E37AD24953A /* AppConfigurationTests.swift in Sources */,
+				420CBEE51B84BBBE4DD4FE4E /* AppRouterTests.swift in Sources */,
+				F6715F74691BE672A1222B8E /* CompositionRootTests.swift in Sources */,
+				C46DBAEA3AF9E38D8B1DAA1A /* FailingShopDataSource.swift in Sources */,
+				46639EEC1ADDB707D91A0791 /* RepositoryFallbackTests.swift in Sources */,
+				765A99A6E237C46AA04F400E /* SakeShopFixtures.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0536B6C6A0B5A9F1E24332B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B01AD30438527A55A03EAEDE /* AppConfiguration.swift in Sources */,
+				16D7CFACCB6D670267B2F779 /* AppRouter.swift in Sources */,
+				884862AE06989321B27D17FF /* CompositionRoot.swift in Sources */,
+				43B925412E3C625096545CE2 /* LocalSakeShopApp.swift in Sources */,
+				AE6712C410030877420FCE98 /* MapItemMapsOpener.swift in Sources */,
+				351CBBE887673B3BD7B4AFFE /* RootView.swift in Sources */,
+				CE71A550CD08F14F493F3729 /* Route.swift in Sources */,
+				A7FAAA48ADC3A690138357AC /* SafariWebOpener.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		87246A28ECB1163097AA4B80 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 30F7D40B18B9F9447A682C9F /* LocalSakeShop */;
+			targetProxy = AE0E9B1840E3EB0661B7D2A3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
-		17CE501D2FE106B6009A3F1A /* Debug */ = {
+		169D73796A7E7A6DC3FDB837 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bimm.LocalSakeShopTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LocalSakeShop.app/LocalSakeShop";
+			};
+			name = Debug;
+		};
+		40B28A63ED12A637983CED9C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -159,17 +391,17 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
 					"$(inherited)",
+					"DEBUG=1",
 				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -177,25 +409,28 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
-		17CE501E2FE106B6009A3F1A /* Release */ = {
+		4FFA3A86D75151EFD47CB596 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -222,11 +457,11 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -234,24 +469,24 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
-				VALIDATE_PRODUCT = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
-		17CE50202FE106B6009A3F1A /* Debug */ = {
+		AEBD22122726179FC744F268 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_PREVIEWS = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -262,72 +497,153 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bimm.LocalSakeShop;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				PRODUCT_NAME = LocalSakeShop;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C24047F19C9BB9096D0A8EAC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bimm.LocalSakeShop;
+				PRODUCT_NAME = LocalSakeShop;
+				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		17CE50212FE106B6009A3F1A /* Release */ = {
+		D81BBF643E26ED5697A0F953 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_PREVIEWS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.bimm.LocalSakeShop;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bimm.LocalSakeShopTests;
+				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LocalSakeShop.app/LocalSakeShop";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		17CE500F2FE106B5009A3F1A /* Build configuration list for PBXProject "LocalSakeShop" */ = {
+		754A7F9380D65B7B6B43F4DB /* Build configuration list for PBXNativeTarget "LocalSakeShop" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				17CE501D2FE106B6009A3F1A /* Debug */,
-				17CE501E2FE106B6009A3F1A /* Release */,
+				C24047F19C9BB9096D0A8EAC /* Debug */,
+				AEBD22122726179FC744F268 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		17CE501F2FE106B6009A3F1A /* Build configuration list for PBXNativeTarget "LocalSakeShop" */ = {
+		E1D4FA89521CC32A5595A053 /* Build configuration list for PBXProject "LocalSakeShop" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				17CE50202FE106B6009A3F1A /* Debug */,
-				17CE50212FE106B6009A3F1A /* Release */,
+				40B28A63ED12A637983CED9C /* Debug */,
+				4FFA3A86D75151EFD47CB596 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
+		};
+		E899030EF1D17A1BF43B92FC /* Build configuration list for PBXNativeTarget "LocalSakeShopTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				169D73796A7E7A6DC3FDB837 /* Debug */,
+				D81BBF643E26ED5697A0F953 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		0734D7DD1B2B197E523A7B14 /* XCLocalSwiftPackageReference "Modules/SakeTestSupport" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Modules/SakeTestSupport;
+		};
+		2F9B58A7F7CB46C48A7A236C /* XCLocalSwiftPackageReference "Modules/ShopListFeature" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Modules/ShopListFeature;
+		};
+		9C5CFC1D4EA2E2BB271BE7BB /* XCLocalSwiftPackageReference "Modules/SakeData" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Modules/SakeData;
+		};
+		B804541ECAE41BF484D6773D /* XCLocalSwiftPackageReference "Modules/DesignSystem" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Modules/DesignSystem;
+		};
+		D21AA6F0DD0F43EB1D48AEBC /* XCLocalSwiftPackageReference "Modules/Networking" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Modules/Networking;
+		};
+		ECD81C6F756B0E5E5141279C /* XCLocalSwiftPackageReference "Modules/ShopDetailFeature" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Modules/ShopDetailFeature;
+		};
+		F15E3096A61198CBB7AB2C6E /* XCLocalSwiftPackageReference "Modules/SakeDomain" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Modules/SakeDomain;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		11EA994D3CBCAF248B904024 /* Networking */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Networking;
+		};
+		3EB6BE82FEE24C5C73ACFC87 /* SakeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SakeDomain;
+		};
+		56731008B6B5EB39599FFF56 /* ShopListFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ShopListFeature;
+		};
+		5AB4519B4170BE510F33918A /* SakeData */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SakeData;
+		};
+		88F972C15C817FE01D9D0F99 /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DesignSystem;
+		};
+		ACA1C0F052CAB9442808C61E /* SakeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SakeDomain;
+		};
+		B449039DD0F542642F7BF07A /* SakeData */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SakeData;
+		};
+		CA138E7BAE8FFFC28C3AD83C /* Networking */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Networking;
+		};
+		EDE1C80148EB5D8A10937338 /* ShopDetailFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ShopDetailFeature;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = 17CE500C2FE106B5009A3F1A /* Project object */;
+	rootObject = DEBFFC5342ADDB823741D1FF /* Project object */;
 }
