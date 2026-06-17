@@ -1,0 +1,23 @@
+{
+  "suite": "scaffold-module",
+  "case": "SakeDomain",
+  "aggregate": 0.9,
+  "pass": true,
+  "criteria": [
+    {
+      "id": 1,
+      "score": 0.5,
+      "weight": 0.2,
+      "blocker": true,
+      "evidence": "SakeDomain sources import only Foundation (URL) — no SwiftUI/URLSession/other-module leak. But Package.swift:12-16 declares a SakeTestSupport dependency for the test target, creating a cyclic SakeDomain<->SakeTestSupport package dependency that would fail resolution; the expected shape requires zero dependencies (the real M2 build used a local stub instead)."
+    },
+    { "id": 2, "score": 1, "weight": 0.1, "evidence": "Coordinate/GetSakeShops/SakeError/SakeShop/SakeShopRepository/MockSakeShopRepository each in a file named after the type." },
+    { "id": 3, "score": 1, "weight": 0.15, "blocker": true, "evidence": "No force-unwrap/try!/as!/IUO in non-test sources; GetSakeShopsTests.swift:58 uses #require (sanctioned in tests)." },
+    { "id": 4, "score": 1, "weight": 0.15, "evidence": "GetSakeShops.swift:9 injects `any SakeShopRepository` via init — a protocol, not a concrete." },
+    { "id": 5, "score": 1, "weight": 0.1, "evidence": "MockSakeShopRepository.swift is a dedicated file in SakeTestSupport; the test uses it rather than an inline double." },
+    { "id": 6, "score": 1, "weight": 0.15, "blocker": true, "evidence": "GetSakeShopsTests.swift has one @Test per acceptance criterion (returnsShops / propagatesSakeError / identity_isStableAcrossDecodes); the spec's `test_` prefix was dropped (minor)." },
+    { "id": 7, "score": 1, "weight": 0.05, "evidence": "Domain has no user-facing strings; only a `%.5f` format spec, no magic numbers in non-test code." },
+    { "id": 8, "score": 1, "weight": 0.05, "evidence": "public surface matches the spec (SakeShop, Coordinate, SakeShopRepository, SakeError, GetSakeShops); no over-exposure." },
+    { "id": 9, "score": 1, "weight": 0.05, "evidence": "Value types are Sendable; MockSakeShopRepository.swift:8 uses @unchecked Sendable with a written single-task justification (CLAUDE.md rule 7)." }
+  ]
+}
