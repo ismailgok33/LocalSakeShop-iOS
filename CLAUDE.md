@@ -6,7 +6,8 @@
 
 LocalSakeShop is a native iOS (SwiftUI) app — a list + detail browser for local sake shops —
 built through a documented, **spec-driven agentic pipeline** (see [The AI-DLC pipeline](#the-ai-dlc-pipeline)).
-Toolchain: **Xcode 26.5 · Swift 6.3 · iOS 26**, strict concurrency on.
+Toolchain: **Swift 6 (Xcode 16+) · deployment iOS 17 / macOS 14**, strict concurrency on. (Developed on
+Xcode 26.5; supports the current OS + the two prior majors — ADR-0005.)
 
 ## Golden rules (non-negotiable)
 
