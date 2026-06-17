@@ -19,7 +19,6 @@ opt_in_rules:
   - overridden_super_call
   - prohibited_super_call
   - fatal_error_message
-  - sorted_imports
   - vertical_whitespace_closing_braces
   - unneeded_parentheses_in_closure_argument
 

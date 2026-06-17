@@ -11,4 +11,6 @@
 --commas inline
 --semicolons never
 --header strip
---disable wrapMultilineStatementBraces
+# swiftTestingTestCaseNames rewrites `test_foo_bar` into backtick sentences, which fights the
+# CLAUDE.md `test_subject_condition_expectation` convention and the specs' `done = these tests` ids.
+--disable wrapMultilineStatementBraces,swiftTestingTestCaseNames

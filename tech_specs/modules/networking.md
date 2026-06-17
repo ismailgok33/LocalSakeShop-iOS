@@ -4,10 +4,11 @@
 
 ## Public surface
 - `protocol HTTPClient: Sendable` — `func send(_ request: HTTPRequest) async throws -> HTTPResponse`.
-- `struct HTTPRequest: Sendable` — method, url, headers, body (value type).
+- `enum HTTPMethod: String, Sendable` — `get` / `post` / `put` / `delete`.
+- `struct HTTPRequest: Sendable` — `method: HTTPMethod`, url, headers, body (value type).
 - `struct HTTPResponse: Sendable` — status, data, headers.
 - `struct Endpoint` — builds an `HTTPRequest` from path / method / query (typed).
-- `enum HTTPError: Error, Equatable` — `offline`, `timeout`, `status(Int)`, `invalidResponse`, `transport`.
+- `enum HTTPError: Error, Equatable` — `offline`, `timeout`, `status(Int)`, `invalidRequest`, `invalidResponse`, `transport`.
 - `struct URLSessionHTTPClient: HTTPClient` — `init(session: URLSession = .shared)`.
 
 ## Behavior
