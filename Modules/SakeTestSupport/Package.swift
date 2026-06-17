@@ -1,9 +1,9 @@
-// swift-tools-version: 6.2
+// swift-tools-version: 6.0
 import PackageDescription
 
 let package = Package(
     name: "SakeTestSupport",
-    platforms: [.iOS(.v26), .macOS(.v15)],
+    platforms: [.iOS(.v17), .macOS(.v14)],
     products: [
         .library(name: "SakeTestSupport", targets: ["SakeTestSupport"])
     ],
