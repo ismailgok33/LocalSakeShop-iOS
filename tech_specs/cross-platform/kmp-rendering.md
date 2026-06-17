@@ -16,8 +16,15 @@ like Android natively or KMP."* The Swift and Kotlin sources are two renderings 
 | Async | `func … async throws` | `suspend fun …` |
 | Optional URL | `URL?` | `String?` (or Ktor `Url?`) |
 | DI | constructor injection | constructor injection |
+| DTO | `struct ShopDTO: Decodable` | `@Serializable data class ShopDTO` |
+| Wire→entity map | `enum ShopMapper` | `object ShopMapper` |
+| JSON decode | `JSONDecoder` | `kotlinx.serialization` |
+| `coordinates` `[lat,lng]` | custom `Decodable` → `Coordinate` | `List<Double>` → `Coordinate` |
 
 ## Kotlin rendering (`commonMain`)
+The real module lives in [`../../kmp/`](../../kmp/) — `domain/` (entities, error, repository, use case)
+and `data/` (`ShopDTO` + `ShopMapper`), **compile-verified** with `kotlinc` (the domain alone, and the
+domain + data together with the kotlinx.serialization plugin). The illustrative core:
 ```kotlin
 data class Coordinate(val latitude: Double, val longitude: Double)
 
@@ -58,6 +65,10 @@ class GetSakeShops(private val repository: SakeShopRepository) {
   `ShopListViewModel` does. Data/Networking render with Ktor + kotlinx.serialization.
 - **Re-theming** to Material (ADR-0001) is a DesignSystem-token swap, not an architecture change.
 
-## Not built here
-A compiling KMP module is out of scope for a 3-day iOS submission; this rendering + mapping table is the
-evidence. The roadmap includes standing up an actual `:shared` KMP module generated from these specs.
+## Compile-verified — and what's next
+The `:shared` domain **and** data layers **compile** with `kotlinc` (see
+[`../../kmp/README.md`](../../kmp/README.md)); the kotlinx.serialization plugin code-generates
+`ShopDTO$$serializer`, so the *data contract* round-trips — not merely the types. The full Gradle build
+(JVM + iOS targets) and a Compose `ShopListScreen` consuming `GetSakeShops` are the roadmap: standing up
+the complete Android/KMP app from these same specs. The evidence here is that the architecture re-renders
+cleanly, exactly as ADR-0001's token strategy promised for a Material re-theme.

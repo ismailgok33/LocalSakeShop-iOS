@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "ShopDetailFeature",
+    defaultLocalization: "en",
     platforms: [.iOS(.v17), .macOS(.v14)],
     products: [
         .library(name: "ShopDetailFeature", targets: ["ShopDetailFeature"])
@@ -14,7 +15,8 @@ let package = Package(
     targets: [
         .target(
             name: "ShopDetailFeature",
-            dependencies: ["SakeDomain", "DesignSystem"]
+            dependencies: ["SakeDomain", "DesignSystem"],
+            resources: [.process("Localizable.xcstrings")]
         ),
         .testTarget(
             name: "ShopDetailFeatureTests",

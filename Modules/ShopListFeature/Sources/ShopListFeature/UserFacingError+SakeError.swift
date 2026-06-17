@@ -13,21 +13,25 @@ extension UserFacingError {
         case .offline:
             String(
                 localized: "No internet connection",
+                bundle: .module,
                 comment: "Shown when the shop list can't load because the device is offline."
             )
         case .server:
             String(
                 localized: "The server had a problem",
+                bundle: .module,
                 comment: "Shown when the shop list can't load because the server returned an error."
             )
         case .decoding:
             String(
                 localized: "Couldn't load the shops",
+                bundle: .module,
                 comment: "Shown when the shop list response can't be parsed."
             )
         case .unknown:
             String(
                 localized: "Something went wrong",
+                bundle: .module,
                 comment: "Generic fallback shown when the shop list fails for an unknown reason."
             )
         }

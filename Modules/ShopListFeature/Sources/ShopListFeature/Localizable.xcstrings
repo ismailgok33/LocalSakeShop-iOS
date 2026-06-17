@@ -1,0 +1,83 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Couldn't load the shops" : {
+      "comment" : "Shown when the shop list response can't be parsed.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "店舗を読み込めませんでした"
+          }
+        }
+      }
+    },
+    "No internet connection" : {
+      "comment" : "Shown when the shop list can't load because the device is offline.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インターネット接続がありません"
+          }
+        }
+      }
+    },
+    "No sake shops found" : {
+      "comment" : "Empty state shown when there are no shops to display.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日本酒店が見つかりません"
+          }
+        }
+      }
+    },
+    "Sake Shops" : {
+      "comment" : "Title of the shop list screen.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日本酒店"
+          }
+        }
+      }
+    },
+    "Shows shop details" : {
+      "comment" : "Hint on a shop row.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "店舗の詳細を表示します"
+          }
+        }
+      }
+    },
+    "Something went wrong" : {
+      "comment" : "Generic fallback shown when the shop list fails for an unknown reason.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "問題が発生しました"
+          }
+        }
+      }
+    },
+    "The server had a problem" : {
+      "comment" : "Shown when the shop list can't load because the server returned an error.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーで問題が発生しました"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

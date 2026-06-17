@@ -16,7 +16,7 @@ public struct ShopListView: View {
 
     public var body: some View {
         content
-            .navigationTitle(Text("Sake Shops", comment: "Title of the shop list screen."))
+            .navigationTitle(Text("Sake Shops", bundle: .module, comment: "Title of the shop list screen."))
             .task { await viewModel.load() }
     }
 
@@ -31,6 +31,7 @@ public struct ShopListView: View {
             EmptyStateView(
                 message: String(
                     localized: "No sake shops found",
+                    bundle: .module,
                     comment: "Empty state shown when there are no shops to display."
                 )
             )
@@ -50,7 +51,7 @@ public struct ShopListView: View {
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
-            .accessibilityHint(Text("Shows shop details", comment: "Hint on a shop row."))
+            .accessibilityHint(Text("Shows shop details", bundle: .module, comment: "Hint on a shop row."))
         }
         .listStyle(.plain)
     }

@@ -40,4 +40,19 @@ final class DesignSystemSnapshotTests: XCTestCase {
             size: CGSize(width: 320, height: 260)
         )
     }
+
+    /// R4.3: at the largest accessibility Dynamic Type size, a CJK shop row wraps rather than
+    /// truncating — the baseline shows multi-line name + address with the rating still visible.
+    func test_shopRowView_dynamicTypeAccessibilityXXXL_cjkNoTruncation() {
+        assertViewSnapshot(
+            ShopRowView(
+                title: "信州スシサカバ 寿しなの",
+                subtitle: "〒380-0824 長野県長野市南長野南石堂町 1421",
+                rating: 4.0
+            )
+            .padding()
+            .dynamicTypeSize(.accessibility5),
+            size: CGSize(width: 360, height: 520)
+        )
+    }
 }

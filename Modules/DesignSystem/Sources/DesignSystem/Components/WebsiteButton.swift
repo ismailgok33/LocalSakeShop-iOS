@@ -11,9 +11,13 @@ public struct WebsiteButton: View {
 
     public var body: some View {
         Button(action: action) {
-            Label("Visit website", systemImage: "safari")
-                .font(Typography.body)
+            Label {
+                Text("Visit website", bundle: .module)
+            } icon: {
+                Image(systemName: "safari")
+            }
+            .font(Typography.body)
         }
-        .accessibilityHint("Opens the website")
+        .accessibilityHint(Text("Opens the website", bundle: .module))
     }
 }

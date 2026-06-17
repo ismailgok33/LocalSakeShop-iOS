@@ -1,0 +1,83 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ out of %lld stars" : {
+      "comment" : "Star rating VoiceOver label, e.g. \"4 out of 5 stars\".",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lldつ星中%1$@つ星"
+          }
+        }
+      }
+    },
+    "Loading" : {
+      "comment" : "Loading state VoiceOver label.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込み中"
+          }
+        }
+      }
+    },
+    "Loading…" : {
+      "comment" : "Loading state label.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込み中…"
+          }
+        }
+      }
+    },
+    "Opens in Maps" : {
+      "comment" : "Address link VoiceOver hint.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マップで開きます"
+          }
+        }
+      }
+    },
+    "Opens the website" : {
+      "comment" : "Website button VoiceOver hint.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウェブサイトを開きます"
+          }
+        }
+      }
+    },
+    "Retry" : {
+      "comment" : "Retry button on the error state.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試行"
+          }
+        }
+      }
+    },
+    "Visit website" : {
+      "comment" : "Website button label.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウェブサイトを開く"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

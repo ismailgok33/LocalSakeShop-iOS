@@ -1,0 +1,17 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Photo of %@" : {
+      "comment" : "Detail hero image VoiceOver label; %@ is the shop name.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の写真"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
