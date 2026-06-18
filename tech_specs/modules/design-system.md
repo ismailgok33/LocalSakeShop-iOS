@@ -22,6 +22,8 @@ packages, not here, so a role-based split fits better than Atoms/Molecules/Organ
   - `RemoteImageView(url:loader:)` — placeholder / loading / failure / nil states; the `ImageLoading`
     loader is injectable (default `URLSessionImageLoader`). Handles `.webp` and arbitrary hosts via the
     platform decoder. (URL `http→https` upgrade happens upstream in SakeData's mapper, not here.)
+    **Fills the consumer-set frame and center-crops the overflow** (aspect-fill + rounded corners), so a
+    fixed-height frame yields a uniform image box regardless of the source image's aspect ratio.
   - `ShopRowView(title:subtitle:rating:)` — domain-agnostic row (primitives, not entities).
   - `RatingBadge(rating:)`.
   - `AddressLink(address:action:)`, `WebsiteButton(action:)` — styled controls; the Maps/Safari open
@@ -30,7 +32,9 @@ packages, not here, so a role-based split fits better than Atoms/Molecules/Organ
 
 ## Behavior
 - Components are stateless where possible and Dynamic-Type + CJK safe (`Text` wraps, no truncation).
-- `RemoteImageView`'s injectable `ImageLoading` makes snapshots deterministic.
+- `RemoteImageView`'s synchronous `url == nil` placeholder branch makes the *placeholder* deterministic
+  for snapshots; the async *loaded* state isn't snapshot-deterministic (ADR-0004 — the appearance-driven
+  load can't settle under synchronous capture), so its fill/center-crop is verified on the simulator.
 - User-facing literals are `LocalizedStringKey`s (catalog-ready); the JA String Catalog lands in M7.
 
 ## done = these tests
@@ -41,4 +45,7 @@ packages, not here, so a role-based split fits better than Atoms/Molecules/Organ
   The module is built cross-platform so logic + compile are verified now in the fast `swift test` loop.
 
 ## Test double
-- `StubImageLoader` (a deterministic `ImageLoading`) — added with the M6 snapshot suite.
+- No loader stub is used: snapshots drive `RemoteImageView` through its synchronous `nil`-picture
+  placeholder (deterministic), and the async loaded/cropped hero is verified on the simulator — the
+  appearance-driven load can't settle under synchronous capture (ADR-0004). (A stubbed `ImageLoading`
+  was prototyped for a loaded-state baseline and dropped for this reason.)
