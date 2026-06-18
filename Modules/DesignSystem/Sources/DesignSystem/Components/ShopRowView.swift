@@ -33,7 +33,7 @@ public struct ShopRowView: View {
                 }
             }
         } else {
-            HStack(alignment: .top, spacing: Spacing.md) {
+            HStack(alignment: .center, spacing: Spacing.md) {
                 titleAndSubtitle
                 Spacer(minLength: Spacing.sm)
                 RatingBadge(rating: rating)
