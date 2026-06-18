@@ -31,8 +31,29 @@ The detail photo above is a real `.webp` loaded over the network — one of the 
 - **Localized (EN + JA)** and **accessibility-audited** — Dynamic Type to accessibility XXL with CJK
   no-truncation, "N out of 5 stars", combined row labels.
 - **Cross-platform proof** — a **compile-verified** Kotlin/KMP rendering of the domain + data layer.
-- **The agentic pipeline** — 7 skills, 5 subagents, a workflow, golden-set evals with an LLM-as-judge, a
+- **The agentic pipeline** — 8 skills, 5 subagents, a workflow, golden-set evals with an LLM-as-judge, a
   typed MCP tool, and **evidence-gated git hooks + CI**.
+
+---
+
+## Features — the brief, point by point
+
+| Requirement (from the assignment) | ✓ | Where |
+|---|:--:|---|
+| **List** — every shop from the JSON, each with **name, address, star rating** | ✅ | `ShopListView` + `ShopRowView` |
+| **Tap a row → that shop's detail** | ✅ | typed `NavigationStack` router |
+| Detail — **shop name** | ✅ | `ShopDetailView` |
+| Detail — **picture** (`null`-safe placeholder) | ✅ | `RemoteImageView` |
+| Detail — **brief description** | ✅ | `ShopDetailView` |
+| Detail — **rating in stars** | ✅ | `StarRatingView` |
+| Detail — **address, clickable → Maps** (URL fallback) | ✅ | `AddressLink` → `MapItemMapsOpener` (`MKMapItem`) |
+| Detail — **website → browser / custom tab** | ✅ | `WebsiteButton` → `SafariWebOpener` (`SFSafariViewController`) |
+| **JSON-supplied data** | ✅ | bundled `shops.json` (the brief's 10 shops) + remote fetch |
+| **SwiftUI, no UIKit in features** | ✅ | UIKit only in injected Maps/Safari adapters, kept out of the feature layer |
+
+**Beyond the brief:** search (name + address) and sort (rating / name); local-first / stale-while-revalidate
+offline cache (ADR-0008); EN + JA localization; accessibility to Dynamic Type XXL with CJK no-truncation;
+snapshot + UI tests; the AI-DLC pipeline + an advisory visual eval (ADR-0009).
 
 ---
 
@@ -44,6 +65,10 @@ git config core.hooksPath .githooks          # enable the review gates (once per
 open LocalSakeShop.xcodeproj                  # select the LocalSakeShop scheme → Run (iPhone 17)
 ```
 
+- **Dependencies** — **none at runtime** (pure SwiftUI + Foundation; no third-party package ships in the
+  app). Test-only: [`swift-snapshot-testing`](https://github.com/pointfreeco/swift-snapshot-testing).
+  Optional dev tool: XcodeGen (regenerate `.xcodeproj` from `project.yml`). Toolchain: Swift 6 · Xcode 16+
+  (developed on 26.5) · iOS 17 / macOS 14.
 - **No project-generation step needed** — the `.xcodeproj` is committed (ADR-0007). To regenerate it after
   structural changes: `brew install xcodegen && xcodegen generate` (the source of truth is
   [`project.yml`](project.yml)).
@@ -85,7 +110,7 @@ graph TD
 | Layer | Packages | Responsibility |
 |---|---|---|
 | Domain | `SakeDomain` | entities, repository protocols, use cases — **imports no framework, no other module** |
-| Data | `SakeData`, `Networking` | DTOs, mappers, remote + bundled sources, repository (remote→cache→bundled), generic HTTP |
+| Data | `SakeData`, `Networking` | DTOs, mappers, remote + disk + bundled sources, repository (local-first / stale-while-revalidate — ADR-0008), generic HTTP |
 | Presentation | `ShopListFeature`, `ShopDetailFeature` | `@Observable @MainActor` ViewModels + SwiftUI views driving a `ViewState` |
 | Design | `DesignSystem` | tokens (spacing/type/colour/radius) + reusable components, sake-agnostic |
 | Composition | App (`LocalSakeShop`) | DI container, typed `NavigationStack` router, bundled JSON, concrete Maps/Safari openers |
@@ -149,8 +174,8 @@ The app was built *through* a committed pipeline, not just *with* an assistant. 
 fanned out by subagents) → **Verify** (`/eval` + reviews + CI) → **Document** (`/sync-readme`).
 
 ### Tooling (all version-controlled prompts)
-- **7 skills** ([`.claude/skills/`](.claude/skills/)): `/spec`, `/scaffold-module`, `/tdd`, `/ios-review`,
-  `/pre-commit-review`, `/eval`, `/sync-readme`.
+- **8 skills** ([`.claude/skills/`](.claude/skills/)): `/spec`, `/scaffold-module`, `/tdd`, `/ios-review`,
+  `/pre-commit-review`, `/eval`, `/sync-readme`, `/visual-eval`.
 - **5 subagents** ([`.claude/agents/`](.claude/agents/)): `ios-architect`, `swift-module-builder`,
   `swiftui-component-builder`, `test-author`, `swift-reviewer` (system-prompt personas).
 - **1 workflow** ([`.claude/workflows/build-modules.mjs`](.claude/workflows/)) — pipelines modules through
@@ -169,6 +194,15 @@ CLAUDE.md ([`evals/`](evals/)). Latest run of the `scaffold-module` suite:
 > cyclic `SakeDomain↔SakeTestSupport` package dependency that the hand-finished M2 build avoided with a
 > local stub (criterion 1 → 0.5). Result: [`evals/results/scaffold-module.SakeDomain.json`](evals/results/scaffold-module.SakeDomain.json).
 > That an eval *discriminates* quality (rather than rubber-stamping 1.0) is the point.
+
+**Visual eval — a second, *vision* judge ([ADR-0009](tech_specs/adr/0009-visual-eval.md)).** The `visual`
+suite scores the committed snapshot baselines against per-view *intent* (required elements present, no CJK
+truncation, correct rating + state surface), reusing the same golden / rubric / threshold / schema
+machinery. It **complements** the deterministic pixel snapshots — pixel-diff asks "did it change?", this
+asks "is it right?", over the *same* images — and closes the "snapshots don't run in CI" gap portably. It
+is **advisory and dormant**: it never blocks a merge, and a re-recorded baseline that truncated would fail
+its no-truncation blocker (which pixel-diff waves through). Results:
+[`evals/results/visual.*.json`](evals/results/).
 
 **Structured telemetry.** Per-subagent traces captured this build (M5–M8; tokens are output tokens):
 
@@ -198,7 +232,7 @@ JSON-Schema input and structured output (`{valid, errors:[{field,issue}], normal
 | `/pre-commit-review` | every Swift commit | pre-commit hook (content-addressed evidence) |
 | `/ios-review` | before pushing Swift | `.githooks/pre-push` |
 | build + test (Xcode 16 sim) · lint · MCP tests | every PR | CI ([`ci.yml`](.github/workflows/ci.yml)) |
-| `/code-review` · `/security-review` · `/eval` | path-filtered PRs | CI (opt-in, secret-gated) |
+| `/code-review` · `/security-review` · `/eval` · `/visual-eval` | path-filtered PRs | CI (opt-in, secret-gated; `/visual-eval` is advisory — never blocks, ADR-0009) |
 
 ### Onboarding a new engineer
 Read `CLAUDE.md` → `/scaffold-module <Name>` from a `tech_specs/modules/*` contract → `/tdd` to green →
@@ -232,6 +266,7 @@ token swap, not an architecture change (ADR-0001).
 | [0006](tech_specs/adr/0006-sdd-coherence.md) | Spec-driven model — spec-anchored, not pure regeneration |
 | [0007](tech_specs/adr/0007-xcodegen-project-generation.md) | XcodeGen — `project.yml` source of truth, commit both |
 | [0008](tech_specs/adr/0008-data-layer-tiers.md) | Data-layer tiers — local-first / stale-while-revalidate (Tier 1); Tier 2 (observe) documented, not built |
+| [0009](tech_specs/adr/0009-visual-eval.md) | Advisory AI visual eval — a VLM judge over snapshot baselines; complements pixel snapshots, never gates |
 
 ---
 
@@ -243,7 +278,9 @@ turns mutable / multi-device / real-time (today's read-only list is right-sized 
 SWR) · map clustering · image prefetching · pagination-ready repository · snapshot matrices across
 light/dark × Dynamic Type · UI-test the offline/error paths · a full KMP `:shared` Gradle module + a
 Compose `ShopListScreen` from the same specs · push notifications (APNs + FCM) · hosted DocC via CI ·
-expand the MCP catalog + LLM-as-judge eval coverage.
+promote the new advisory visual eval ([ADR-0009](tech_specs/adr/0009-visual-eval.md)) to a blocking gate
+once calibrated (known-bad fixture + run-to-run stability), add fresh-render visual cases, and broaden
+the MCP catalog + LLM-as-judge eval coverage.
 
 ---
 
