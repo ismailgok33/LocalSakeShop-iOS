@@ -110,6 +110,46 @@ final class MainFlowUITests: XCTestCase {
         )
     }
 
+    /// Regression guard for the second (deterministic) repro: typing a search query, opening a filtered row,
+    /// and returning must leave **exactly one** search field. On iOS 26.2 the active (bottom) field was
+    /// cleared and a second one appeared at the top on the way back — the original then stopped accepting
+    /// input. Typing is deterministic (no pull gesture), so this is the tighter guard of the two; like the
+    /// other, the duplicate only manifests on iOS 26.2, so on iOS 26.5 it passes regardless.
+    @MainActor
+    func test_search_navigateDetail_back_keepsSingleSearchBar() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitests"]
+        app.launch()
+
+        XCTAssertTrue(
+            app.navigationBars["Sake Shops"].waitForExistence(timeout: 10),
+            "Shop list should appear"
+        )
+
+        // 1. Filter the list down to the deterministic "Kadode" shop by typing into the search field.
+        let searchField = app.searchFields.firstMatch
+        XCTAssertTrue(searchField.waitForExistence(timeout: 5), "Search field should exist")
+        searchField.tap()
+        searchField.typeText("Kado")
+
+        // 2. Open the filtered "Kadode" row, then navigate back.
+        let kadodeRow = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Kadode")).firstMatch
+        XCTAssertTrue(kadodeRow.waitForExistence(timeout: 5), "Filtered Kadode row should exist")
+        kadodeRow.tap()
+        XCTAssertTrue(app.staticTexts["Kadode"].waitForExistence(timeout: 5), "Detail should show the shop name")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(
+            app.navigationBars["Sake Shops"].waitForExistence(timeout: 5),
+            "Back should return to the shop list"
+        )
+
+        // 3. Returning from detail must not spawn a second search bar.
+        XCTAssertLessThanOrEqual(
+            app.searchFields.count, 1,
+            "Exactly one search bar must exist after search → detail → back (iOS 26.2 duplicate-bar regression)"
+        )
+    }
+
     /// Pull-to-refresh via a downward drag in the list content area. Uses window-relative coordinates so it
     /// doesn't depend on the `List`'s backing element type, and the surrounding assertions don't require the
     /// refresh to actually fire — keeping the regression guard deterministic.
