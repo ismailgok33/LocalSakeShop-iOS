@@ -1,0 +1,15 @@
+{
+  "suite": "visual",
+  "case": "error-state",
+  "aggregate": 1.0,
+  "pass": true,
+  "criteria": [
+    { "id": 1, "score": 1, "weight": 0.25, "blocker": true, "evidence": "A human-readable message ('Couldn't load shops. Check your connection and try again.') and a 'Retry' button are both visible — no raw error, no silent failure." },
+    { "id": 2, "score": 1, "weight": 0.20, "blocker": true, "evidence": "Message fully visible across two lines; not truncated." },
+    { "id": 3, "score": 1, "weight": 0.15, "evidence": "N/A — an error surface has no rating; nothing renders incorrectly." },
+    { "id": 4, "score": 1, "weight": 0.15, "evidence": "Correct error surface: red warning triangle + message + actionable Retry, visibly distinct from the empty surface." },
+    { "id": 5, "score": 1, "weight": 0.10, "evidence": "Clean centered composition." },
+    { "id": 6, "score": 1, "weight": 0.10, "evidence": "N/A — English copy renders correctly; no CJK in this surface." },
+    { "id": 7, "score": 1, "weight": 0.05, "evidence": "Black message on white and a blue Retry button — high contrast." }
+  ]
+}

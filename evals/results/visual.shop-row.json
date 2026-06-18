@@ -1,0 +1,15 @@
+{
+  "suite": "visual",
+  "case": "shop-row",
+  "aggregate": 1.0,
+  "pass": true,
+  "criteria": [
+    { "id": 1, "score": 1, "weight": 0.25, "blocker": true, "evidence": "Name (信州スシサカバ 寿しなの, primary line), address (〒380-0824 長野県長野市南長野南石堂町 1421, secondary), and a 4.0★ RatingBadge are all visible." },
+    { "id": 2, "score": 1, "weight": 0.20, "blocker": true, "evidence": "No truncation: name on one line, address wraps to two fully-visible lines; the trailing chevron and rating badge are not clipped." },
+    { "id": 3, "score": 1, "weight": 0.15, "evidence": "RatingBadge reads '4.0 ★', matching the intended 4.0 of 5." },
+    { "id": 4, "score": 1, "weight": 0.15, "evidence": "Loaded row content as intended (this case is a row, not a state surface)." },
+    { "id": 5, "score": 1, "weight": 0.10, "evidence": "Clean single-row layout: name/address left, badge + chevron right, well spaced." },
+    { "id": 6, "score": 1, "weight": 0.10, "evidence": "CJK glyphs render correctly — no boxes or mojibake." },
+    { "id": 7, "score": 1, "weight": 0.05, "evidence": "Dark name on white; gray secondary address still legible; badge readable." }
+  ]
+}

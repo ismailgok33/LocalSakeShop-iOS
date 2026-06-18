@@ -1,0 +1,15 @@
+{
+  "suite": "visual",
+  "case": "detail-edge-empty",
+  "aggregate": 1.0,
+  "pass": true,
+  "criteria": [
+    { "id": 1, "score": 1, "weight": 0.25, "blocker": true, "evidence": "Edge state correct: nil picture → a 'No photo' placeholder is shown (not a blank gap); nil website → the website button is correctly ABSENT (not shown disabled). Name (Midori Nagano), rating, description, and a blue address are all still present." },
+    { "id": 2, "score": 1, "weight": 0.20, "blocker": true, "evidence": "No truncation: description and address wrap fully." },
+    { "id": 3, "score": 1, "weight": 0.15, "evidence": "Rating shows 4 full + 1 half star = 4.5 of 5." },
+    { "id": 4, "score": 1, "weight": 0.15, "evidence": "Loaded detail in the nil-picture / no-website edge state." },
+    { "id": 5, "score": 1, "weight": 0.10, "evidence": "Coherent: content ends after the address with normal trailing space — no hole between elements where the website button was removed." },
+    { "id": 6, "score": 1, "weight": 0.10, "evidence": "Latin name and CJK address both render correctly." },
+    { "id": 7, "score": 1, "weight": 0.05, "evidence": "Legible throughout." }
+  ]
+}

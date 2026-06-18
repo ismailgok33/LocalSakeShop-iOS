@@ -81,6 +81,7 @@ enforce it, so "did the review run" is never a matter of memory:
 | `/code-review` | every code PR | CI (M6) |
 | `/security-review` | PRs touching networking / parsing / URL / ATS / WebView | CI, path-filtered (M6) |
 | `/eval` | changes to `.claude/**`, `evals/**`, `CLAUDE.md`, or a model bump | CI, path-filtered (M6) |
+| `/visual-eval` (advisory) | PRs touching UI or snapshot baselines | CI, path-filtered, **dormant** — never blocks (ADR-0009) |
 
 Review evidence is content-addressed (staged-diff hash / HEAD sha) and auto-expires when the code
 changes. Bypass a gate only with `--no-verify`, and say why.

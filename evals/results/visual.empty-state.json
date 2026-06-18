@@ -1,0 +1,15 @@
+{
+  "suite": "visual",
+  "case": "empty-state",
+  "aggregate": 1.0,
+  "pass": true,
+  "criteria": [
+    { "id": 1, "score": 1, "weight": 0.25, "blocker": true, "evidence": "Empty message 'No sake shops found' is visible with a neutral tray icon." },
+    { "id": 2, "score": 1, "weight": 0.20, "blocker": true, "evidence": "Message fully visible; not truncated." },
+    { "id": 3, "score": 1, "weight": 0.15, "evidence": "N/A — an empty surface has no rating." },
+    { "id": 4, "score": 1, "weight": 0.15, "evidence": "Correct empty surface: neutral gray icon + message, with NO error styling and NO Retry button — deliberately distinct from ErrorStateView." },
+    { "id": 5, "score": 1, "weight": 0.10, "evidence": "Clean centered composition." },
+    { "id": 6, "score": 1, "weight": 0.10, "evidence": "N/A — English copy; no CJK." },
+    { "id": 7, "score": 1, "weight": 0.05, "evidence": "Gray icon + dark text on white, legible." }
+  ]
+}
