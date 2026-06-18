@@ -18,6 +18,7 @@ public struct WebsiteButton: View {
             }
             .font(Typography.body)
         }
+        .buttonStyle(.bordered)
         .accessibilityHint(Text("Opens the website", bundle: .module))
     }
 }

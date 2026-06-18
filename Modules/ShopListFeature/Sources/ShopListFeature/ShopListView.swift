@@ -24,7 +24,7 @@ public struct ShopListView: View {
     private var content: some View {
         switch viewModel.state {
         case .loading:
-            LoadingView()
+            ShopListSkeleton()
         case let .loaded(shops):
             shopList(shops)
         case .empty:
@@ -54,6 +54,7 @@ public struct ShopListView: View {
             .accessibilityHint(Text("Shows shop details", bundle: .module, comment: "Hint on a shop row."))
         }
         .listStyle(.plain)
+        .refreshable { await viewModel.refresh() }
     }
 }
 

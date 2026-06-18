@@ -48,6 +48,22 @@ struct ShopListViewModelTests {
         #expect(repository.callCount == 2)
     }
 
+    @Test func test_shopListViewModel_refresh_refetchesAndSetsLoaded() async throws {
+        let initial = try [makeShop(name: "Endo Brewery")]
+        let repository = MockSakeShopRepository(outcome: .success(initial))
+        let sut = ShopListViewModel(getSakeShops: GetSakeShops(repository: repository))
+
+        await sut.load()
+        #expect(sut.state == .loaded(initial))
+
+        let updated = try [makeShop(name: "Endo Brewery"), makeShop(name: "Kadode")]
+        repository.outcome = .success(updated)
+        await sut.refresh()
+
+        #expect(sut.state == .loaded(updated))
+        #expect(repository.callCount == 2)
+    }
+
     // MARK: - Helpers
 
     private func makeSUT(_ outcome: MockSakeShopRepository.Outcome) -> ShopListViewModel {

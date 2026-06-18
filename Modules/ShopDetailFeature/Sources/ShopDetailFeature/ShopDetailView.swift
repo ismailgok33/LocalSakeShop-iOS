@@ -14,14 +14,16 @@ public struct ShopDetailView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.md) {
-                RemoteImageView(url: viewModel.pictureURL)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: imageHeight)
-                    .accessibilityLabel(Text(
-                        "Photo of \(viewModel.name)",
+                RemoteImageView(
+                    url: viewModel.pictureURL,
+                    contentDescription: String(
+                        localized: "Photo of \(viewModel.name)",
                         bundle: .module,
-                        comment: "Detail image label."
-                    ))
+                        comment: "Detail hero image VoiceOver label; %@ is the shop name."
+                    )
+                )
+                .frame(maxWidth: .infinity)
+                .frame(height: imageHeight)
 
                 Text(viewModel.name)
                     .font(Typography.title)

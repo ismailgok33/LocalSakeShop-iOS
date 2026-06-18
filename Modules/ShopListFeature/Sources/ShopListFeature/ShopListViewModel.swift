@@ -18,6 +18,20 @@ public final class ShopListViewModel {
 
     public func load() async {
         state = .loading
+        await fetch()
+    }
+
+    /// Reloads without flipping to `.loading`, so pull-to-refresh keeps the current list visible while
+    /// the system refresh indicator spins.
+    public func refresh() async {
+        await fetch()
+    }
+
+    public func retry() async {
+        await load()
+    }
+
+    private func fetch() async {
         do {
             let shops = try await getSakeShops()
             state = shops.isEmpty ? .empty : .loaded(shops)
@@ -26,9 +40,5 @@ public final class ShopListViewModel {
         } catch {
             state = .error(UserFacingError(sakeError: .unknown))
         }
-    }
-
-    public func retry() async {
-        await load()
     }
 }

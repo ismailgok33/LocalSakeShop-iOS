@@ -12,7 +12,8 @@
   Both are injected side-effects (so opening is testable) and **owned by this feature**. Their concrete
   MapKit / SafariServices implementations are the App's job (M5); this feature imports neither MapKit nor
   SafariServices nor UIKit.
-- `struct ShopDetailView: View` — `init(viewModel: ShopDetailViewModel)`; renders name, `RemoteImageView`,
+- `struct ShopDetailView: View` — `init(viewModel: ShopDetailViewModel)`; renders name, `RemoteImageView`
+  (passing a "Photo of {name}" `contentDescription` for the loaded-image VoiceOver label),
   description, `StarRatingView`, `AddressLink`, `WebsiteButton` (shown only when `hasWebsite`). Scrolls so
   long CJK text / Dynamic Type XXL never truncate.
 
@@ -21,7 +22,11 @@
   impl builds a native map item from the coordinate and falls back to `googleMapsURL` in the browser.
 - `openWebsite()`: open `websiteURL` via `webOpener` (the App's impl uses an in-app Safari tab, falling
   back to the default browser). No-op when the shop has no website; the view also hides the button then.
-- Nil picture → placeholder (R2.4), handled by DesignSystem's `RemoteImageView`.
+- Image states are handled by DesignSystem's `RemoteImageView`: a **nil** picture → a calm "No photo"
+  empty state (R2.4), while a present `pictureURL` that 404s/errors → a **retryable** failed state
+  (tap-to-retry + one auto-retry, R2.6). The hero supplies a "Photo of {name}" accessibility description
+  for the loaded case; the empty and failed states are self-describing (so VoiceOver never says
+  "Photo of {name}" when there is no photo).
 
 ## done = these tests
 - `test_detail_rendersAllFields` (snapshot) — **deferred to M6** (same decision as DesignSystem: iOS pixel
@@ -29,6 +34,11 @@
   `swift test` loop, and a `#Preview` per state (all-fields / nil-picture+no-website) ships now.
 - `test_detail_nilPicture_showsPlaceholder` — VM asserts `pictureURL == nil` now (drives the placeholder);
   the pixel placeholder is verified with the M6 snapshot suite.
+- R2.6 failed/retry — covered by DesignSystem's `ImageLoadPhaseTests`
+  (`test_resolvedPhase_persistentFailure_returnsFailed`,
+  `test_resolvedPhase_freshAttemptAfterFailure_reattemptsAndRecovers`) for the decision + re-attempt
+  logic; the failed-state *UI* (Retry affordance) is appearance-driven and simulator-only (ADR-0004),
+  sharing the empty state's snapshot-verified placeholder structure.
 - `test_openAddress_buildsMapItemFromCoordinates` (asserts coordinate + name passed to `mapsOpener`)
 - `test_openAddress_fallsBackToGoogleMapsURL` (asserts `googleMapsURL` passed as the fallback)
 - `test_openWebsite_opensSafariTab` (asserts `websiteURL` passed to `webOpener` when present)
