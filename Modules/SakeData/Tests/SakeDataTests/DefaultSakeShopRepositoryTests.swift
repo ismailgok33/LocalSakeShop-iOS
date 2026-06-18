@@ -5,72 +5,78 @@ import SakeTestSupport
 import Testing
 @testable import SakeData
 
-/// Network-backed repository behavior. Serialized because `URLProtocolStub` uses process-global state.
-@Suite(.serialized)
+/// Local-first / stale-while-revalidate repository behavior (Tier 1, ADR-0008). The remote source is a
+/// simple `MockShopDataSource` (no URL stub needed) and the disk is an in-memory `FileStore`, so these
+/// run deterministically without the network or the filesystem.
 struct DefaultSakeShopRepositoryTests {
-    @Test func test_repository_remoteSuccess_returnsAndCaches() async throws {
-        let url = try #require(URL(string: "https://example.com"))
-        let response = try #require(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
-        URLProtocolStub.setStub(data: ShopFixtures.sampleJSONData, response: response)
-        defer { URLProtocolStub.reset() }
+    @Test func test_repository_persistedPresent_servesImmediatelyThenRevalidatesToFresh() async throws {
+        let fresh = try Self.sampleShops()
+        let stale = Array(fresh.prefix(2))
+        let local = LocalShopDataSource.inMemory()
+        try await local.save(stale) // seed disk with the stale snapshot
 
-        let cache = ShopCache()
+        let remote = MockShopDataSource(outcome: .success(fresh))
         let bundled = MockShopDataSource(outcome: .failure(SampleError.shouldNotBeCalled))
-        let sut = makeSUT(cache: cache, bundled: bundled)
+        let sut = DefaultSakeShopRepository(remote: remote, local: local, bundled: bundled, cache: ShopCache())
 
-        let shops = try await sut.shops()
-
-        #expect(shops.count == 4)
-        // On success the bundled fallback is never consulted.
-        #expect(bundled.loadCount == 0)
-        // The successful fetch was written to the cache.
-        let cached = await cache.load()
-        #expect(cached?.map(\.id) == shops.map(\.id))
-    }
-
-    @Test func test_repository_remoteFailure_fallsBackToCache_thenBundled() async throws {
-        // Arrange a primed cache and a failing remote (offline).
-        URLProtocolStub.setStub(error: URLError(.notConnectedToInternet))
-        defer { URLProtocolStub.reset() }
-
-        let cachedShops = try ShopMapper.map(
-            JSONDecoder().decode([ShopDTO].self, from: ShopFixtures.sampleJSONData)
-        )
-        let cache = ShopCache(cachedShops: cachedShops)
-        let bundled = MockShopDataSource(outcome: .failure(SampleError.shouldNotBeCalled))
-        let cacheBackedSUT = makeSUT(cache: cache, bundled: bundled)
-
-        // Remote fails → cache hit → bundled untouched.
-        let fromCache = try await cacheBackedSUT.shops()
-        #expect(fromCache.map(\.id) == cachedShops.map(\.id))
+        // 1. Persisted (stale) data is served immediately; the bundled seed is never consulted.
+        let first = try await sut.shops()
+        #expect(first.map(\.id) == stale.map(\.id))
         #expect(bundled.loadCount == 0)
 
-        // Now with an empty cache → remote fails → bundled is used.
-        let bundledShops = try ShopMapper.map(
-            JSONDecoder().decode([ShopDTO].self, from: ShopFixtures.sampleJSONData)
-        )
-        let bundledSource = MockShopDataSource(outcome: .success(bundledShops))
-        let bundledBackedSUT = makeSUT(cache: ShopCache(), bundled: bundledSource)
+        // 2. The background revalidation writes the fresh remote result back to disk.
+        await sut.awaitPendingRevalidation()
+        #expect(remote.loadCount == 1)
+        let onDisk = try await local.load()
+        #expect(onDisk.map(\.id) == fresh.map(\.id))
 
-        let fromBundled = try await bundledBackedSUT.shops()
-        #expect(fromBundled.map(\.id) == bundledShops.map(\.id))
-        #expect(bundledSource.loadCount == 1)
+        // 3. The next query is fresh — the revalidated data landed on the next read, not pushed live.
+        let second = try await sut.shops()
+        #expect(second.map(\.id) == fresh.map(\.id))
+        await sut.awaitPendingRevalidation() // drain the 2nd refresh so no task outlives the test
     }
 
-    private func makeSUT(cache: ShopCache, bundled: any ShopDataSource) -> DefaultSakeShopRepository {
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.protocolClasses = [URLProtocolStub.self]
-        let client = URLSessionHTTPClient(session: URLSession(configuration: configuration))
-        guard let baseURL = URL(string: "https://example.com") else {
-            // Constant URL; unreachable. Falls back to a valid placeholder rather than force-unwrapping.
-            return DefaultSakeShopRepository(
-                remote: MockShopDataSource(outcome: .failure(SampleError.shouldNotBeCalled)),
-                bundled: bundled,
-                cache: cache
-            )
-        }
-        let remote = RemoteShopDataSource(client: client, baseURL: baseURL)
-        return DefaultSakeShopRepository(remote: remote, bundled: bundled, cache: cache)
+    @Test func test_repository_firstRun_noPersisted_seedsFromBundledAndPersists() async throws {
+        let bundledShops = try Self.sampleShops()
+        let local = LocalShopDataSource.inMemory() // nothing persisted yet
+        // Remote fails so the background refresh is a no-op and the seed remains on disk to assert on.
+        let remote = MockShopDataSource(outcome: .failure(URLError(.notConnectedToInternet)))
+        let bundled = MockShopDataSource(outcome: .success(bundledShops))
+        let sut = DefaultSakeShopRepository(remote: remote, local: local, bundled: bundled, cache: ShopCache())
+
+        let first = try await sut.shops()
+        #expect(first.map(\.id) == bundledShops.map(\.id))
+        #expect(bundled.loadCount == 1)
+
+        // The bundled seed was persisted for the next launch.
+        await sut.awaitPendingRevalidation()
+        let onDisk = try await local.load()
+        #expect(onDisk.map(\.id) == bundledShops.map(\.id))
+    }
+
+    @Test func test_repository_remoteFailureWithPersisted_returnsPersisted_andDoesNotThrow() async throws {
+        let persisted = try Self.sampleShops()
+        let local = LocalShopDataSource.inMemory()
+        try await local.save(persisted)
+
+        let remote = MockShopDataSource(outcome: .failure(URLError(.timedOut)))
+        let bundled = MockShopDataSource(outcome: .failure(SampleError.shouldNotBeCalled))
+        let sut = DefaultSakeShopRepository(remote: remote, local: local, bundled: bundled, cache: ShopCache())
+
+        // Persisted data is returned without throwing, even though the remote is down.
+        let result = try await sut.shops()
+        #expect(result.map(\.id) == persisted.map(\.id))
+        #expect(bundled.loadCount == 0)
+
+        // The failed refresh left the persisted snapshot intact.
+        await sut.awaitPendingRevalidation()
+        #expect(remote.loadCount == 1)
+        let onDisk = try await local.load()
+        #expect(onDisk.map(\.id) == persisted.map(\.id))
+    }
+
+    private static func sampleShops() throws -> [SakeShop] {
+        try ShopMapper.map(JSONDecoder().decode([ShopDTO].self, from: ShopFixtures.sampleJSONData))
     }
 
     private enum SampleError: Error {

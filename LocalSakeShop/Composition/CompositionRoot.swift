@@ -1,3 +1,4 @@
+import Foundation
 import Networking
 import SakeData
 import SakeDomain
@@ -41,18 +42,32 @@ final class CompositionRoot {
         ShopDetailViewModel(shop: shop, mapsOpener: mapsOpener, webOpener: webOpener)
     }
 
-    /// Remote-first repository with cache + bundled fallback. When no valid remote URL is configured,
-    /// the bundled source is used directly so the app still works fully offline.
+    /// Local-first / stale-while-revalidate repository (Tier 1, ADR-0008): the disk-backed `local` store
+    /// serves the last fetch instantly while a remote refresh writes back, with the bundled source as the
+    /// first-run seed and the offline fallback. When no valid remote URL is configured, the bundled
+    /// source stands in for the remote so the app still works fully offline.
     private func makeRepository() -> DefaultSakeShopRepository {
         let bundled = BundledShopDataSource()
+        let local = makeLocalDataSource()
         guard !forceBundledData, let baseURL = AppConfiguration.remoteShopsBaseURL else {
-            return DefaultSakeShopRepository(remote: bundled, bundled: bundled, cache: cache)
+            return DefaultSakeShopRepository(remote: bundled, local: local, bundled: bundled, cache: cache)
         }
         let remote = RemoteShopDataSource(
             client: httpClient,
             baseURL: baseURL,
             endpoint: AppConfiguration.remoteEndpoint
         )
-        return DefaultSakeShopRepository(remote: remote, bundled: bundled, cache: cache)
+        return DefaultSakeShopRepository(remote: remote, local: local, bundled: bundled, cache: cache)
+    }
+
+    /// The disk-backed local cache (Tier 1, ADR-0008). UI tests get an **ephemeral, per-launch** location
+    /// so the offline run starts empty and deterministically seeds from the bundled snapshot — never
+    /// reading (or being polluted by) the real persisted cache.
+    private func makeLocalDataSource() -> LocalShopDataSource {
+        guard forceBundledData else { return LocalShopDataSource() }
+        let ephemeral = FileManager.default.temporaryDirectory
+            .appendingPathComponent("UITestShopCache-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("shops.json", isDirectory: false)
+        return LocalShopDataSource(fileURL: ephemeral)
     }
 }
