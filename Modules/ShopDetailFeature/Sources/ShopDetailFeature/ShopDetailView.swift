@@ -29,6 +29,7 @@ public struct ShopDetailView: View {
                     .font(Typography.title)
                     .foregroundStyle(SemanticColor.primaryText)
                     .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
 
                 StarRatingView(rating: viewModel.rating)
 
