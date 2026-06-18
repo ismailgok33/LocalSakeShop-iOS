@@ -65,6 +65,10 @@ git config core.hooksPath .githooks          # enable the review gates (once per
 open LocalSakeShop.xcodeproj                  # select the LocalSakeShop scheme → Run (iPhone 17)
 ```
 
+- **Dependencies** — **none at runtime** (pure SwiftUI + Foundation; no third-party package ships in the
+  app). Test-only: [`swift-snapshot-testing`](https://github.com/pointfreeco/swift-snapshot-testing).
+  Optional dev tool: XcodeGen (regenerate `.xcodeproj` from `project.yml`). Toolchain: Swift 6 · Xcode 16+
+  (developed on 26.5) · iOS 17 / macOS 14.
 - **No project-generation step needed** — the `.xcodeproj` is committed (ADR-0007). To regenerate it after
   structural changes: `brew install xcodegen && xcodegen generate` (the source of truth is
   [`project.yml`](project.yml)).
