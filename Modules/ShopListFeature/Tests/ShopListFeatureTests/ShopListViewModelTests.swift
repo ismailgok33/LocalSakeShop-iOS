@@ -64,6 +64,61 @@ struct ShopListViewModelTests {
         #expect(repository.callCount == 2)
     }
 
+    // MARK: - Search & sort (R1.8/R1.9)
+
+    @Test func test_shopListViewModel_search_filtersByNameAndAddress() async throws {
+        let shops = try [
+            makeShop(name: "Kadode", address: "Nagano"),
+            makeShop(name: "Endo Brewery", address: "Suzaka")
+        ]
+        let sut = makeSUT(.success(shops))
+        await sut.load()
+
+        sut.searchText = "kadode" // matches the name
+        #expect(sut.visibleShops.map(\.name) == ["Kadode"])
+
+        sut.searchText = "suzaka" // matches the address
+        #expect(sut.visibleShops.map(\.name) == ["Endo Brewery"])
+    }
+
+    @Test func test_shopListViewModel_search_caseAndDiacriticInsensitive() async throws {
+        let sut = try makeSUT(.success([makeShop(name: "Café Kadode")]))
+        await sut.load()
+
+        sut.searchText = "cafe kadode" // lowercase + no accent still matches "Café Kadode"
+        #expect(sut.visibleShops.count == 1)
+    }
+
+    @Test func test_shopListViewModel_search_noMatch_isEmpty() async throws {
+        let sut = try makeSUT(.success([makeShop(name: "Kadode")]))
+        await sut.load()
+
+        sut.searchText = "no such shop"
+        #expect(sut.visibleShops.isEmpty)
+    }
+
+    @Test func test_shopListViewModel_sort_byRatingHighToLow() async throws {
+        let shops = try [
+            makeShop(name: "Bravo", rating: 4.0),
+            makeShop(name: "Alpha", rating: 4.0), // ties with Bravo → name breaks the tie
+            makeShop(name: "Top", rating: 5.0)
+        ]
+        let sut = makeSUT(.success(shops))
+        await sut.load()
+
+        sut.sortOrder = .ratingHighToLow
+        #expect(sut.visibleShops.map(\.name) == ["Top", "Alpha", "Bravo"])
+    }
+
+    @Test func test_shopListViewModel_sort_byName() async throws {
+        let shops = try [makeShop(name: "Charlie"), makeShop(name: "Alpha"), makeShop(name: "Bravo")]
+        let sut = makeSUT(.success(shops))
+        await sut.load()
+
+        sut.sortOrder = .nameAscending
+        #expect(sut.visibleShops.map(\.name) == ["Alpha", "Bravo", "Charlie"])
+    }
+
     // MARK: - Helpers
 
     private func makeSUT(_ outcome: MockSakeShopRepository.Outcome) -> ShopListViewModel {
@@ -73,6 +128,8 @@ struct ShopListViewModelTests {
 
     private func makeShop(
         name: String,
+        rating: Double = 4.0,
+        address: String = "Nagano",
         latitude: Double = 36.6,
         longitude: Double = 138.1
     ) throws -> SakeShop {
@@ -82,8 +139,8 @@ struct ShopListViewModelTests {
             name: name,
             description: "A shop.",
             pictureURL: nil,
-            rating: 4.0,
-            address: "Nagano",
+            rating: rating,
+            address: address,
             coordinate: coordinate,
             googleMapsURL: #require(URL(string: "https://maps.example")),
             websiteURL: nil

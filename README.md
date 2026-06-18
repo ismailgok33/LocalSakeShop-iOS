@@ -234,7 +234,7 @@ token swap, not an architecture change (ADR-0001).
 
 ## What I'd do next
 
-Search / filter / sort by rating · map clustering · pull-to-refresh + background cache refresh · image
+Map clustering · background cache refresh · image
 prefetching · pagination-ready repository · snapshot matrices across light/dark × Dynamic Type ·
 UI-test the offline/error paths · a full KMP `:shared` Gradle module + a Compose `ShopListScreen` from the
 same specs · push notifications (APNs + FCM) · hosted DocC via CI · expand the MCP catalog + LLM-as-judge

@@ -19,9 +19,17 @@ Platform-agnostic — iOS is one rendering (see [`cross-platform/kmp-rendering.m
 - **R1.5 (Unwanted)** If the list fails to load, the system shall show an error state with a Retry action.
 - **R1.6 (Unwanted)** If the data source returns zero shops, the system shall show an empty state.
 - **R1.7 (Optional)** The user may pull down on the list to refresh it; the current list stays visible while it refreshes (no flip to the loading state).
+- **R1.8 (Optional)** The user may search the list by shop **name or address**; matching is case- and diacritic-insensitive (CJK- and romaji-safe). When no shop matches, the system shall show a "no results" state (distinct from the no-data empty state R1.6).
+- **R1.9 (Optional)** The user may sort the list — by **rating** (highest first) or **name** (A–Z) — defaulting to the data's original order.
 
 *Acceptance (R1.2):* Given the sample data, when the list renders, then each row shows name + address +
 a star rating matching the shop's `rating`.
+*Acceptance (R1.8/R1.9):* Given the loaded shops, when the user types a query, then only shops whose name
+or address contains it (case/diacritic-insensitive) show — or a "no results" state if none; when the user
+picks a sort, the visible shops reorder accordingly (rating ties broken by name, for determinism).
+*done (R1.8/R1.9):* `test_shopListViewModel_search_filtersByNameAndAddress`,
+`test_shopListViewModel_search_caseAndDiacriticInsensitive`, `test_shopListViewModel_search_noMatch_isEmpty`,
+`test_shopListViewModel_sort_byRatingHighToLow`, `test_shopListViewModel_sort_byName`.
 *done =* `test_shopList_rendersNameAddressRating`, `test_shopList_tapRow_navigatesToDetail`,
 `test_shopListViewModel_loadSuccess_setsLoaded`, `test_shopListViewModel_loadFailure_setsError`,
 `test_shopListViewModel_loadEmpty_setsEmpty`.
