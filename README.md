@@ -26,7 +26,7 @@ The detail photo above is a real `.webp` loaded over the network — one of the 
   error reaches the UI. **Local-first / stale-while-revalidate** caching (ADR-0008): the last successful
   fetch is persisted and shown instantly on the next launch, refreshed in the background, with a bundled
   snapshot seeding the first run — true offline, no contract change.
-- **52 tests** — 35 package unit tests (Swift Testing) + 17 app-target tests (6 unit, 10 snapshot, 1
+- **69 tests** — 49 package unit tests (Swift Testing) + 20 app-target tests (6 unit, 12 snapshot, 2
   XCUITest); **CI green on Xcode 16**.
 - **Localized (EN + JA)** and **accessibility-audited** — Dynamic Type to accessibility XXL with CJK
   no-truncation, "N out of 5 stars", combined row labels.
@@ -99,19 +99,19 @@ surface — no silent failure, no infinite spinner.
 
 ## Testing & coverage
 
-**52 tests.** Swift Testing for units, swift-snapshot-testing for views (the only third-party dep,
+**69 tests.** Swift Testing for units, swift-snapshot-testing for views (the only third-party dep,
 test-only), XCUITest for the main flow (ADR-0004).
 
 | Target | Count | What it covers |
 |---|:--:|---|
 | `Networking` | 5 | `URLSessionHTTPClient` transport + status/error mapping (URLProtocol stubs) |
 | `SakeDomain` | 3 | `GetSakeShops`, synthesized identity |
-| `SakeData` | 14 | DTO decoding, mapper edge cases, repository remote→cache→bundled policy |
-| `DesignSystem` | 3 | `StarRating` math + accessibility label |
-| `ShopListFeature` / `ShopDetailFeature` | 4 / 6 | ViewModel state transitions, opener side-effects (spies) |
+| `SakeData` | 18 | DTO decoding, mapper edge cases, repository local-first SWR + remote→cache→bundled fallback |
+| `DesignSystem` | 7 | `StarRating` math + accessibility label, `ImageLoadPhase` load/retry resolution |
+| `ShopListFeature` / `ShopDetailFeature` | 10 / 6 | ViewModel state transitions, list search + sort, opener side-effects (spies) |
 | `LocalSakeShopTests` | 6 | composition root, typed router, config, bundled-fallback-in-app |
-| `LocalSakeShopSnapshotTests` | 10 | component + detail baselines, incl. Dynamic-Type XXL (CJK no-truncation) |
-| `LocalSakeShopUITests` | 1 | list → detail → back (deterministic via a `--uitests` bundled-data launch arg) |
+| `LocalSakeShopSnapshotTests` | 12 | component + detail baselines, incl. Dynamic-Type XXL (CJK no-truncation) |
+| `LocalSakeShopUITests` | 2 | list → detail → back (deterministic via a `--uitests` bundled-data launch arg) |
 
 | Brief criterion | Satisfied by |
 |---|---|
