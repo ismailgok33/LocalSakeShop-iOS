@@ -18,6 +18,7 @@ Platform-agnostic — iOS is one rendering (see [`cross-platform/kmp-rendering.m
 - **R1.4 (State)** While the list is loading, the system shall show a loading state.
 - **R1.5 (Unwanted)** If the list fails to load, the system shall show an error state with a Retry action.
 - **R1.6 (Unwanted)** If the data source returns zero shops, the system shall show an empty state.
+- **R1.7 (Optional)** The user may pull down on the list to refresh it; the current list stays visible while it refreshes (no flip to the loading state).
 
 *Acceptance (R1.2):* Given the sample data, when the list renders, then each row shows name + address +
 a star rating matching the shop's `rating`.
@@ -29,11 +30,17 @@ a star rating matching the shop's `rating`.
 - **R2.1 (Ubiquitous)** The detail screen shall show the shop's name, picture, description, star rating, and address.
 - **R2.2 (Event)** When the user taps the address, the system shall open it in a maps app (browser fallback).
 - **R2.3 (Event)** When the user taps the website action, the system shall open the website in an in-app browser tab (default-browser fallback).
-- **R2.4 (Unwanted)** If the shop has no picture, the system shall show a placeholder, not a broken image.
+- **R2.4 (Unwanted)** If the shop has no picture (`null`), the system shall show a calm "no photo" placeholder — not an error, not a broken image.
 - **R2.5 (Unwanted)** If an image/website URL is `http://`, the system shall attempt an HTTPS upgrade and degrade gracefully (no global ATS disable — see [`02-data-contract.md`](02-data-contract.md)).
+- **R2.6 (Unwanted)** If the shop has a picture URL that fails to load (404 / unreachable), the system shall show a *retryable* error state — distinct from the no-picture placeholder (R2.4) — with one automatic retry for transient failures, consistent with the app's error + Retry philosophy (R1.5).
 
 *Acceptance (R2.2):* Given a shop with coordinates, when the user taps the address, then a maps app opens
 at those coordinates; if unavailable, the `google_maps_link` opens in the browser.
+*Acceptance (R2.6):* `RemoteImageView.resolvedPhase` resolves a persistent failure to `.failed` (after
+one auto-retry) and a transient one to `.loaded`, and a fresh resolve after a failure re-invokes the
+loader — all unit-tested (`ImageLoadPhaseTests`). The failed state presents a Retry control whose tap
+re-runs that load path; its appearance-driven UI is excluded from snapshots (ADR-0004) and shares the
+snapshot-verified placeholder structure of the empty state.
 *done =* `test_detail_rendersAllFields`, `test_detail_nilPicture_showsPlaceholder`,
 `test_addressLink_buildsMapItemFromCoordinates`, `test_websiteButton_opensSafariTab`.
 

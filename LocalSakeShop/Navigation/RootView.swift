@@ -1,3 +1,4 @@
+import DesignSystem
 import SakeDomain
 import ShopDetailFeature
 import ShopListFeature
@@ -30,5 +31,6 @@ struct RootView: View {
                 }
             }
         }
+        .tint(SemanticColor.accent)
     }
 }

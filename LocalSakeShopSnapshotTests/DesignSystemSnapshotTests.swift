@@ -2,9 +2,9 @@ import DesignSystem
 import SwiftUI
 import XCTest
 
-/// Pixel baselines for the reusable, synchronous DesignSystem components (ADR-0004). The
-/// async `RemoteImageView` is intentionally excluded here — its loaded state can't be captured
-/// deterministically under a synchronous snapshot; its placeholder is covered via `ShopDetailView`.
+/// Pixel baselines for the reusable DesignSystem components (ADR-0004). `RemoteImageView`'s synchronous
+/// **empty** (`url == nil`) "No photo" state is covered here; its async **loaded** and **failed** states
+/// can't be captured deterministically under a synchronous snapshot (ADR-0004) and are simulator-verified.
 @MainActor
 final class DesignSystemSnapshotTests: XCTestCase {
     func test_starRatingView_fractionalRating() {
@@ -52,7 +52,21 @@ final class DesignSystemSnapshotTests: XCTestCase {
             )
             .padding()
             .dynamicTypeSize(.accessibility5),
-            size: CGSize(width: 360, height: 520)
+            size: CGSize(width: 360, height: 640)
         )
+    }
+
+    /// `RemoteImageView`'s deterministic **empty** ("No photo") state — `url == nil` renders synchronously.
+    /// The loaded and failed states depend on the async load and are simulator-verified (ADR-0004).
+    func test_remoteImageView_empty_showsNoPhotoPlaceholder() {
+        assertViewSnapshot(
+            RemoteImageView(url: nil).frame(width: 320, height: 180),
+            size: CGSize(width: 320, height: 180)
+        )
+    }
+
+    /// The list loading **skeleton** — redacted placeholder rows (deterministic; `.redacted` is synchronous).
+    func test_shopListSkeleton_rendersRedactedRows() {
+        assertViewSnapshot(ShopListSkeleton(rowCount: 4), size: CGSize(width: 360, height: 400))
     }
 }
