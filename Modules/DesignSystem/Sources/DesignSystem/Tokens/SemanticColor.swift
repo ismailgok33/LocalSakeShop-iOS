@@ -9,7 +9,9 @@ import SwiftUI
 public enum SemanticColor {
     public static let primaryText = Color.primary
     public static let secondaryText = Color.secondary
-    public static let star = Color.yellow
+    /// Star / rating tint. Reuses the AA-tuned `accent` amber: bright `Color.yellow` fails WCAG 1.4.3 /
+    /// 1.4.11 contrast on the near-white rating surfaces (~1.3–1.5:1); the amber clears AA (~5.9:1 on white).
+    public static let star = accent
     public static let surface = Color.gray.opacity(0.12)
     public static let destructive = Color.red
 
