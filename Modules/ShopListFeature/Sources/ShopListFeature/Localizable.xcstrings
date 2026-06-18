@@ -12,6 +12,39 @@
         }
       }
     },
+    "Default" : {
+      "comment" : "Sort option: original data order.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標準"
+          }
+        }
+      }
+    },
+    "Highest rated" : {
+      "comment" : "Sort option: rating high to low.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "評価の高い順"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "comment" : "Sort option: alphabetical by name.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前順"
+          }
+        }
+      }
+    },
     "No internet connection" : {
       "comment" : "Shown when the shop list can't load because the device is offline.",
       "localizations" : {
@@ -45,6 +78,17 @@
         }
       }
     },
+    "Search shops" : {
+      "comment" : "Search field prompt on the shop list.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "店を検索"
+          }
+        }
+      }
+    },
     "Shows shop details" : {
       "comment" : "Hint on a shop row.",
       "localizations" : {
@@ -63,6 +107,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "問題が発生しました"
+          }
+        }
+      }
+    },
+    "Sort" : {
+      "comment" : "Sort menu label.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "並び替え"
           }
         }
       }
