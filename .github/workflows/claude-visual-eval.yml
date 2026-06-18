@@ -1,0 +1,37 @@
+# Claude-powered /visual-eval — advisory visual-intent check over the committed UI snapshot baselines
+# (ADR-0009). A *semantic* companion to the deterministic pixel snapshots; it does NOT gate the build.
+# Dormant until opted in: set repo variable CLAUDE_CI=true and an Anthropic credential secret.
+name: Claude — visual eval (advisory)
+
+on:
+  pull_request:
+    paths:
+      - "LocalSakeShopSnapshotTests/__Snapshots__/**"
+      - "evals/golden/visual/**"
+      - "evals/rubric.visual.md"
+      - "Modules/DesignSystem/**"
+      - "Modules/ShopListFeature/**"
+      - "Modules/ShopDetailFeature/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  visual-eval:
+    name: /visual-eval (advisory)
+    if: ${{ vars.CLAUDE_CI == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Run the /visual-eval skill over all cases under evals/golden/visual/. Read each referenced
+            snapshot PNG, score it against evals/rubric.visual.md, compute the aggregate, and compare to
+            the "visual" suite threshold in evals/thresholds.json. Post the results table as a PR comment.
+            This check is ADVISORY: flag any case below threshold as a concern, but DO NOT fail the job
+            or block the merge.
+          claude_args: "--max-turns 30"

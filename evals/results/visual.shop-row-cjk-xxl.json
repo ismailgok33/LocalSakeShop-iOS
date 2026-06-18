@@ -1,0 +1,15 @@
+{
+  "suite": "visual",
+  "case": "shop-row-cjk-xxl",
+  "aggregate": 1.0,
+  "pass": true,
+  "criteria": [
+    { "id": 1, "score": 1, "weight": 0.25, "blocker": true, "evidence": "At accessibility5, the CJK name, address, and 4.0★ badge are all present." },
+    { "id": 2, "score": 1, "weight": 0.20, "blocker": true, "evidence": "KEY CASE: at XXXL the CJK name wraps to two lines (信州スシサカ / バ 寿しなの) and the address to three — every glyph fully visible, NOT truncated or ellipsised. A re-recorded baseline that truncated would score this blocker 0 and FAIL, which a pixel-diff would wave through." },
+    { "id": 3, "score": 1, "weight": 0.15, "evidence": "Badge reads '4.0 ★'." },
+    { "id": 4, "score": 1, "weight": 0.15, "evidence": "Loaded row at .dynamicTypeSize(.accessibility5)." },
+    { "id": 5, "score": 1, "weight": 0.10, "evidence": "Coherent for the oversized type: wrapped text stacks above the badge + chevron row." },
+    { "id": 6, "score": 1, "weight": 0.10, "evidence": "CJK renders correctly at the largest accessibility size (R4.3)." },
+    { "id": 7, "score": 1, "weight": 0.05, "evidence": "High-contrast dark name, legible gray address." }
+  ]
+}

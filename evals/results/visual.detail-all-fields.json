@@ -1,0 +1,15 @@
+{
+  "suite": "visual",
+  "case": "detail-all-fields",
+  "aggregate": 1.0,
+  "pass": true,
+  "criteria": [
+    { "id": 1, "score": 1, "weight": 0.25, "blocker": true, "evidence": "Name (信州スシサカバ 寿しなの), rating, description, a blue tappable address with a pin glyph, and a 'Visit website' button are all present. The picture area shows the deterministic 'No photo' placeholder (ADR-0004: the async remote image isn't captured in a synchronous snapshot) — accepted by this case's stated intent." },
+    { "id": 2, "score": 1, "weight": 0.20, "blocker": true, "evidence": "Description wraps to two full lines; the address wraps to two; nothing is clipped." },
+    { "id": 3, "score": 1, "weight": 0.15, "evidence": "Rating shows 4 full stars + 1 half = 4.5 of 5." },
+    { "id": 4, "score": 1, "weight": 0.15, "evidence": "Loaded detail surface with all fields populated." },
+    { "id": 5, "score": 1, "weight": 0.10, "evidence": "Coherent vertical composition: hero, name, stars, description, address, website button, top to bottom." },
+    { "id": 6, "score": 1, "weight": 0.10, "evidence": "CJK name and address render correctly." },
+    { "id": 7, "score": 1, "weight": 0.05, "evidence": "Dark name; secondary-gray description legible; address in accent blue." }
+  ]
+}
