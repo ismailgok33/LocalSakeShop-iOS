@@ -2,7 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "%@ out of %lld stars" : {
-      "comment" : "Star rating VoiceOver label, e.g. \"4 out of 5 stars\".",
+      "comment" : "Star rating VoiceOver label",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -79,7 +79,7 @@
       }
     },
     "Retry" : {
-      "comment" : "Retry button on the error state.",
+      "comment" : "Failed-image VoiceOver retry hint.\nRetry affordance on the failed-image state.",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
