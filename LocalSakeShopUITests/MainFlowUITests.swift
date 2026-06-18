@@ -68,4 +68,55 @@ final class MainFlowUITests: XCTestCase {
             "No-photo a11y label should be Japanese (写真なし)"
         )
     }
+
+    /// Regression guard for the duplicate-search-bar bug: pulling to refresh, drilling into a detail,
+    /// returning, and pulling to refresh again must leave **exactly one** search field. On iOS 26.2 the
+    /// search host failed to reconcile across that sequence and SwiftUI installed a second search bar
+    /// (the original then stopped accepting input). The invariant "never more than one search field"
+    /// holds on every OS, so this fails on a regression and never false-fails where search collapses to a
+    /// button (count 0). Note: the duplicate only manifested on iOS 26.2, so on iOS 26.5 this passes
+    /// regardless — it earns its keep on the affected OS and against any re-introduced second `.searchable`.
+    @MainActor
+    func test_pullRefresh_navigateDetail_back_pullRefresh_keepsSingleSearchBar() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitests"]
+        app.launch()
+
+        XCTAssertTrue(
+            app.navigationBars["Sake Shops"].waitForExistence(timeout: 10),
+            "Shop list should appear"
+        )
+
+        // 1. Pull to refresh on the loaded list.
+        pullToRefresh(app)
+
+        // 2. Drill into the deterministic "Kadode" row, then navigate back.
+        let kadodeRow = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Kadode")).firstMatch
+        XCTAssertTrue(kadodeRow.waitForExistence(timeout: 5), "Kadode row should exist")
+        kadodeRow.tap()
+        XCTAssertTrue(app.staticTexts["Kadode"].waitForExistence(timeout: 5), "Detail should show the shop name")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(
+            app.navigationBars["Sake Shops"].waitForExistence(timeout: 5),
+            "Back should return to the shop list"
+        )
+
+        // 3. Pull to refresh again — the sequence that duplicated the search bar on iOS 26.2.
+        pullToRefresh(app)
+
+        XCTAssertLessThanOrEqual(
+            app.searchFields.count, 1,
+            "Exactly one search bar must exist — a second indicates the iOS 26.2 reconciliation regression"
+        )
+    }
+
+    /// Pull-to-refresh via a downward drag in the list content area. Uses window-relative coordinates so it
+    /// doesn't depend on the `List`'s backing element type, and the surrounding assertions don't require the
+    /// refresh to actually fire — keeping the regression guard deterministic.
+    @MainActor
+    private func pullToRefresh(_ app: XCUIApplication) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
+        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85))
+        start.press(forDuration: 0.1, thenDragTo: end)
+    }
 }
