@@ -5,8 +5,9 @@ import SakeDomain
 /// (not in `SakeTestSupport`) because `SakeTestSupport` depending on SakeData would create a package
 /// cycle — SakeData already depends on SakeTestSupport for fixtures.
 ///
-/// `@unchecked Sendable` is safe here: each test owns its instance and drives it from a single task, so
-/// `outcome`/`loadCount` are never accessed concurrently.
+/// `@unchecked Sendable` is safe here: `load()` may run on the repository's background revalidation task
+/// (Tier-1 SWR), but refreshes are coalesced — never concurrent — and each test reads `loadCount` only
+/// after draining the in-flight refresh, so every access is serialized by `await`, never overlapping.
 final class MockShopDataSource: ShopDataSource, @unchecked Sendable {
     enum Outcome {
         case success([SakeShop])

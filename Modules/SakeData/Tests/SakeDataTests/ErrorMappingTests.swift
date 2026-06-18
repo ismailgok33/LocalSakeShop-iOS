@@ -24,7 +24,12 @@ struct ErrorMappingTests {
         let bundled = MockShopDataSource(outcome: .failure(DecodingError.dataCorrupted(
             .init(codingPath: [], debugDescription: "bundled corrupt")
         )))
-        let sut = DefaultSakeShopRepository(remote: remote, bundled: bundled, cache: ShopCache())
+        let sut = DefaultSakeShopRepository(
+            remote: remote,
+            local: LocalShopDataSource.inMemory(),
+            bundled: bundled,
+            cache: ShopCache()
+        )
 
         await #expect(throws: SakeError.decoding) {
             _ = try await sut.shops()
@@ -35,7 +40,12 @@ struct ErrorMappingTests {
         // Remote fails with a 503, no cache, bundled missing → repository surfaces .server(503).
         let remote = MockShopDataSource(outcome: .failure(HTTPError.status(503)))
         let bundled = MockShopDataSource(outcome: .failure(HTTPError.status(503)))
-        let sut = DefaultSakeShopRepository(remote: remote, bundled: bundled, cache: ShopCache())
+        let sut = DefaultSakeShopRepository(
+            remote: remote,
+            local: LocalShopDataSource.inMemory(),
+            bundled: bundled,
+            cache: ShopCache()
+        )
 
         await #expect(throws: SakeError.server(status: 503)) {
             _ = try await sut.shops()

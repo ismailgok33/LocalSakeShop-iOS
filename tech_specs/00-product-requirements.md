@@ -52,13 +52,23 @@ snapshot-verified placeholder structure of the empty state.
 *done =* `test_detail_rendersAllFields`, `test_detail_nilPicture_showsPlaceholder`,
 `test_addressLink_buildsMapItemFromCoordinates`, `test_websiteButton_opensSafariTab`.
 
-### R3 — Resilience & data
-- **R3.1 (Event)** When a remote fetch succeeds, the system shall cache the result for offline use.
-- **R3.2 (Unwanted)** If the remote fetch fails, the system shall fall back to the most recent cache, else the bundled data.
-- **R3.3 (Ubiquitous)** The system shall map all transport/decoding failures to a user-facing error with a localized message.
+### R3 — Resilience & data (local-first / stale-while-revalidate — [ADR-0008](adr/0008-data-layer-tiers.md))
+- **R3.1 (Event)** When a remote fetch succeeds, the system shall persist the result to local storage that survives relaunch, for offline use.
+- **R3.2 (State)** While a persisted fetch exists, on launch the system shall show it immediately and refresh in the background; the refreshed data lands on the next query (pull-to-refresh, R1.7), not pushed live.
+- **R3.3 (Unwanted)** If nothing is persisted yet (first run), the system shall seed from the bundled data, show it immediately, and persist it for the next launch.
+- **R3.4 (Unwanted)** If the remote fetch fails while persisted (or bundled-seed) data is already shown, the system shall keep showing it without surfacing an error.
+- **R3.5 (Ubiquitous)** The system shall map all transport/decoding failures to a user-facing error with a localized message — surfaced only on a genuine cold failure (no in-memory cache, no persisted data, and the bundled read also fails).
 
-*done =* `test_repository_remoteSuccess_returnsAndCaches`, `test_repository_remoteFailure_fallsBackToBundled`,
-`test_errorMapping_coversTransportAndDecoding`.
+*Acceptance (R3.1/R3.2):* Given a successful fetch, when the app is relaunched, then the list shows that
+exact fetch immediately (not the bundled seed), while a background refresh writes any newer data back to
+disk for the next query — closing Tier 0's "cold-start shows the seed" gap. Persistence policy and the
+pull-vs-observe rationale: [ADR-0008](adr/0008-data-layer-tiers.md).
+
+*done =* `test_localShopDataSource_saveThenLoad_roundTripsShops`,
+`test_repository_persistedPresent_servesImmediatelyThenRevalidatesToFresh`,
+`test_repository_firstRun_noPersisted_seedsFromBundledAndPersists`,
+`test_repository_remoteFailureWithPersisted_returnsPersisted_andDoesNotThrow`,
+`test_errorMapping_coversTransportAndDecoding`, `test_repository_remoteFailure_fallsBackToBundled_inAppContext`.
 
 ### R4 — Accessibility & localization
 - **R4.1 (Ubiquitous)** Every interactive element shall have an accessibility label.

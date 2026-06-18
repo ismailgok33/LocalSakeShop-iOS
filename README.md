@@ -23,7 +23,9 @@ The detail photo above is a real `.webp` loaded over the network — one of the 
   inward-pointing dependency rule enforced by package boundaries; the App target is a thin composition root.
 - **A real networking layer with user-facing errors** — generic async `HTTPClient`; transport/decoding
   failures map through a domain `SakeError` taxonomy to a localized `UserFacingError` with retry. No raw
-  error reaches the UI. Remote fetch with an **offline bundled fallback**.
+  error reaches the UI. **Local-first / stale-while-revalidate** caching (ADR-0008): the last successful
+  fetch is persisted and shown instantly on the next launch, refreshed in the background, with a bundled
+  snapshot seeding the first run — true offline, no contract change.
 - **52 tests** — 35 package unit tests (Swift Testing) + 17 app-target tests (6 unit, 10 snapshot, 1
   XCUITest); **CI green on Xcode 16**.
 - **Localized (EN + JA)** and **accessibility-audited** — Dynamic Type to accessibility XXL with CJK
@@ -229,16 +231,19 @@ token swap, not an architecture change (ADR-0001).
 | [0005](tech_specs/adr/0005-deployment-target.md) | Deployment iOS 17 / macOS 14 (current − 2) |
 | [0006](tech_specs/adr/0006-sdd-coherence.md) | Spec-driven model — spec-anchored, not pure regeneration |
 | [0007](tech_specs/adr/0007-xcodegen-project-generation.md) | XcodeGen — `project.yml` source of truth, commit both |
+| [0008](tech_specs/adr/0008-data-layer-tiers.md) | Data-layer tiers — local-first / stale-while-revalidate (Tier 1); Tier 2 (observe) documented, not built |
 
 ---
 
 ## What I'd do next
 
-Map clustering · background cache refresh · image
-prefetching · pagination-ready repository · snapshot matrices across light/dark × Dynamic Type ·
-UI-test the offline/error paths · a full KMP `:shared` Gradle module + a Compose `ShopListScreen` from the
-same specs · push notifications (APNs + FCM) · hosted DocC via CI · expand the MCP catalog + LLM-as-judge
-eval coverage.
+**Full offline-first (Tier 2, [ADR-0008](tech_specs/adr/0008-data-layer-tiers.md))** — a local SSOT with
+an `observe()` / `AsyncStream` repository contract + upsert/delete reconciliation, the moment the data
+turns mutable / multi-device / real-time (today's read-only list is right-sized at Tier 1's local-first
+SWR) · map clustering · image prefetching · pagination-ready repository · snapshot matrices across
+light/dark × Dynamic Type · UI-test the offline/error paths · a full KMP `:shared` Gradle module + a
+Compose `ShopListScreen` from the same specs · push notifications (APNs + FCM) · hosted DocC via CI ·
+expand the MCP catalog + LLM-as-judge eval coverage.
 
 ---
 
